@@ -1,0 +1,32 @@
+{
+ "board": "aes",
+ "instance": "aes192-exact-narrow-v1",
+ "best_per_user": [
+  {
+   "id": 1801,
+   "number": 3,
+   "user": "qarena-baseline",
+   "created": "2026-11-17T11:53:05Z",
+   "score": {
+    "toffoli": 31648,
+    "toffoli_depth": 4240,
+    "qubits": 960,
+    "gates": 898368
+   }
+  }
+ ],
+ "record_progression": [
+  {
+   "id": 1801,
+   "number": 3,
+   "user": "qarena-baseline",
+   "created": "2026-11-17T11:53:05Z",
+   "score": {
+    "toffoli": 31648,
+    "toffoli_depth": 4240,
+    "qubits": 960,
+    "gates": 898368
+   }
+  }
+ ]
+}

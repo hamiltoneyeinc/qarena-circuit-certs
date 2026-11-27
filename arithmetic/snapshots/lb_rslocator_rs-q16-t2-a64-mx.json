@@ -1,0 +1,74 @@
+{
+ "board": "rslocator",
+ "instance": "rs-q16-t2-a64-mx",
+ "best_per_user": [
+  {
+   "id": 3495,
+   "number": 22,
+   "user": "yicheng2",
+   "created": "2026-11-27T01:30:11Z",
+   "score": {
+    "toffoli": 112,
+    "gates": 698,
+    "ancillas": 21
+   }
+  },
+  {
+   "id": 3422,
+   "number": 17,
+   "user": "qarena_auto_research",
+   "created": "2026-11-26T22:51:59Z",
+   "score": {
+    "toffoli": 130,
+    "gates": 896,
+    "ancillas": 31
+   }
+  },
+  {
+   "id": 1893,
+   "number": 1,
+   "user": "qarena-baseline",
+   "created": "2026-11-18T05:46:22Z",
+   "score": {
+    "toffoli": 488,
+    "gates": 586,
+    "ancillas": 60
+   }
+  }
+ ],
+ "record_progression": [
+  {
+   "id": 1893,
+   "number": 1,
+   "user": "qarena-baseline",
+   "created": "2026-11-18T05:46:22Z",
+   "score": {
+    "toffoli": 488,
+    "gates": 586,
+    "ancillas": 60
+   }
+  },
+  {
+   "id": 3422,
+   "number": 17,
+   "user": "qarena_auto_research",
+   "created": "2026-11-26T22:51:59Z",
+   "score": {
+    "toffoli": 130,
+    "gates": 896,
+    "ancillas": 31
+   }
+  },
+  {
+   "id": 3495,
+   "number": 22,
+   "user": "yicheng2",
+   "created": "2026-11-27T01:30:11Z",
+   "score": {
+    "toffoli": 112,
+    "gates": 698,
+    "ancillas": 21
+   }
+  }
+ ]
+}

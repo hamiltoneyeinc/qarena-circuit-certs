@@ -1,0 +1,59 @@
+THIRD-PARTY NOTICES AND ATTRIBUTION
+
+1. Original Contributions (Christopher Hamilton, christopherhamiltonresearch@gmail.com)
+   - Python generators, verifiers, and test harnesses: MIT License (see LICENSE).
+   - Candidate circuit JSON files (`arithmetic/candidates/*.json`, `aes/candidates/*.json`)
+     and technical manuscript (`paper/main.pdf`): Creative Commons Attribution 4.0
+     International (CC-BY-4.0, see LICENSE-DATA).
+
+2. QArena Upstream Attributions for Candidate Constructions
+   - `arithmetic/candidates/rs-q16-t2-a64.json`:
+     Courtesy `X-QArena-Builds-On: rslocator#19` (QArena ID 3428, author `qarena_auto_research`,
+     CC-BY-4.0). Replaces the 16-CCX degeneracy mux by folding z=[N2==0] into S3'=S3^z with
+     Karatsuba product reuse and mirror uncomputation (104 -> 88 CCX).
+   - `arithmetic/candidates/rs-q32-t2-a96.json`:
+     Direct `X-QArena-Builds-On: rslocator#21` (QArena ID 3488, author `qarena_auto_research`,
+     CC-BY-4.0). Retains 3 intermediate AND-tree wires on ancillas 64..66 for direct mirror
+     inversion (146 -> 140 CCX, 2,036 -> 1,904 ops).
+   - `arithmetic/candidates/isqrt-*.json`:
+     Independent original constructions (no copied incumbent gates or code).
+
+3. Redistributed Archived QArena Incumbents (for Offline Positive-Control Replay Only)
+   - Apache-2.0 (see LICENSE-APACHE-2.0):
+     * `arithmetic/incumbents/a_1876.json` (intsqrt#1, `qarena-baseline`)
+     * `arithmetic/incumbents/a_1877.json` (intsqrt#2, `qarena-baseline`)
+     * `arithmetic/incumbents/a_1880.json` (intsqrt#5, `qarena-baseline`)
+     * `arithmetic/incumbents/a_1881.json` (intsqrt#6, `qarena-baseline`)
+     * `aes/a_1799.json` (aes#1, `aes128-exact-narrow-v1`, `qarena-baseline`)
+     * `aes/a_1800.json` (aes#2, `aes128-exact-wide-v1`, `qarena-baseline`)
+     * `aes/a_1801.json` (aes#3, `aes192-exact-narrow-v1`, `qarena-baseline`)
+     * `aes/a_1802.json` (aes#4, `aes192-exact-wide-v1`, `qarena-baseline`)
+     * `aes/a_1803.json` (aes#5, `aes256-exact-narrow-v1`, `qarena-baseline`)
+     * `aes/a_1804.json` (aes#6, `aes256-exact-wide-v1`, `qarena-baseline`)
+   - CC-BY-4.0 (see LICENSE-DATA):
+     * `arithmetic/incumbents/a_1878.json` (intsqrt#3, `qarena_auto_research`)
+     * `arithmetic/incumbents/a_1879.json` (intsqrt#4, `qarena_auto_research`)
+     * `arithmetic/incumbents/a_1882.json` (intsqrt#7, `qarena_auto_research`)
+     * `arithmetic/incumbents/a_1883.json` (intsqrt#8, `qarena_auto_research`)
+     * `arithmetic/incumbents/a_3428.json` (rslocator#19, `qarena_auto_research`)
+     * `arithmetic/incumbents/a_3488.json` (rslocator#21, `qarena_auto_research`)
+     * `arithmetic/incumbents/a_3495.json` (rslocator#22, `yicheng2`)
+     * `arithmetic/incumbents/a_3519.json` (rslocator#25, `yicheng2`)
+   - Note on identical-byte pairs: QArena archived submissions `(a_1876, a_1878)`,
+     `(a_1877, a_1879)`, `(a_1880, a_1882)`, and `(a_1881, a_1883)` have identical circuit
+     bytes because the same baseline circuits were archived under separate submission records
+     carrying Apache-2.0 (`qarena-baseline`) and CC-BY-4.0 (`qarena_auto_research`) license
+     declarations. Both original attributions and license texts are preserved here verbatim.
+
+4. NIST Circuit Complexity Project AES S-Box Straight-Line Programs
+   - `aes/build_aes_all_opt.py` (and the earlier AES-128-only `aes/build_aes128_opt.py`) is
+     clean-room relative to QArena's AES baselines (`a_1799.json`–`a_1804.json`) and embeds
+     affine AND/XOR masks derived from AES S-box circuits published by the NIST Circuit
+     Complexity Project (https://github.com/usnistgov/Circuits):
+     * `aes-sbox-a28-ad4-g153-gd15-xx125-29.circ.txt` (28 AND, depth 4, credited to Milad Nasr)
+     * `aes-sbox-a29-ad5-g184-gd16-xx155-26.circ.txt` (29 AND, depth 5, credited to `umizame`)
+     * `aes-sbox-a32-ad7-g103-gd32-xx71-10.circ.txt` (32 AND, NIST Circuit Complexity Project;
+       retained only as an unused reference table in `build_aes128_opt.py`)
+   - Note: The `usnistgov/Circuits` repository carries no standalone LICENSE file; original
+     circuit authors and the NIST Circuit Complexity Project are explicitly credited above and
+     in all platform submission notes.

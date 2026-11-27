@@ -1,0 +1,19 @@
+{
+  "title": "Verified Toffoli-Count Reductions for Reversible Arithmetic and Coherent AES-128 Oracles (qarena-circuit-certs)",
+  "upload_type": "software",
+  "description": "Dual-verified reversible quantum circuit constructions and zero-dependency deterministic verifiers reducing Toffoli counts across 14 exact QArena fault-tolerant instances (8 intsqrt, 4 rslocator t=2, 2 coherent AES-128 oracles), with positive incumbent replays, adversarial tamper suites, and companion manuscript.",
+  "creators": [
+    {
+      "name": "Hamilton, Christopher",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "quantum circuits",
+    "Toffoli count",
+    "reversible arithmetic",
+    "AES-128",
+    "formal verification"
+  ]
+}

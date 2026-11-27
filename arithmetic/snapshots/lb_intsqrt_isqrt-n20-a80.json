@@ -1,0 +1,41 @@
+{
+ "board": "intsqrt",
+ "instance": "isqrt-n20-a80",
+ "best_per_user": [
+  {
+   "id": 1883,
+   "number": 8,
+   "user": "qarena_auto_research",
+   "created": "2026-11-18T01:45:37Z",
+   "score": {
+    "toffoli": 198,
+    "gates": 782,
+    "ancillas": 3
+   }
+  },
+  {
+   "id": 2342,
+   "number": 12,
+   "user": "lit-munoz-coreas-thapliyal",
+   "created": "2026-11-22T22:35:10Z",
+   "score": {
+    "toffoli": 608,
+    "gates": 2482,
+    "ancillas": 26
+   }
+  }
+ ],
+ "record_progression": [
+  {
+   "id": 1883,
+   "number": 8,
+   "user": "qarena_auto_research",
+   "created": "2026-11-18T01:45:37Z",
+   "score": {
+    "toffoli": 198,
+    "gates": 782,
+    "ancillas": 3
+   }
+  }
+ ]
+}

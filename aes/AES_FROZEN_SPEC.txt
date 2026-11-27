@@ -1,0 +1,151 @@
+Task
+Build a reversible circuit of X, CNOT (CX) and Toffoli (CCX) gates that encrypts with AES. For every key K, plaintext P and
+128-bit target Y it must map
+|K&rang;|P&rang;|Y&rang;|0
+A
+&rang; &rarr; |K&rang;|P&rang;|Y &oplus; AES
+K
+(P)&rang;|0
+A
+&rang;,
+where AES
+K
+(P) is the FIPS 197 (2023 update) 
+Cipher()
+ with the full 
+KeyExpansion()
+: initial
+AddRoundKey, N
+r
+ &minus; 1 full rounds, a final round without MixColumns, and every round key computed from K inside
+the circuit (RotWord, SubWord, Rcon, and for AES-256 the extra SubWord when i mod 8 = 4). Key and plaintext must come back
+unchanged and every workspace qubit must return to 0. With Y = 0 the output wires receive the ciphertext; because the map must
+hold for every Y, the circuit is a clean, coherent encryption oracle, as Grover key search needs.
+Wires are numbered: key K = wires 0 to k &minus; 1 (k = 128, 192 or 256), plaintext P = k to k + 127, output Y = k + 128 to
+k + 255, then A workspace wires. Inside K, P and Y, wire offset 8j + b holds bit b (b = 0 is the least significant bit) of byte j,
+and bytes are in the order of the usual hexadecimal string (byte 0 is the first two hex digits). AES state byte 4c + r is row r,
+column c.
+Each key size has two instances. In the 
+wide
+ instances the workspace is limited only by the total of 16,384 qubits;
+in the 
+narrow
+ instances at most A = 512 workspace qubits are allowed (896, 960 or 1,024 qubits in total). Both rank the
+number of Toffoli gates first.
+Submission file
+A JSON object with exactly four keys:
+{"format": "aes-xor-v1",
+ "ancillas": A,
+ "blocks": [ {"kind": "S", "ancillas": 96, "garbage": 32, "ops": [ ... ]}, ... ],
+ "ops": [ ["CX", 0, 384], ["CALL", 0, [ ... ]], ["X", 389], ["UNCALL", 0, [ ... ]], ... ]}
+Gates are 
+["X", t]
+, 
+["CX", c, t]
+ and 
+["CCX", a, b, t]
+ with distinct integer wires.
+A 
+block
+ is a declared S-box circuit: 
+kind
+ is 
+"S"
+ (the AES S-box) or 
+"Si"
+ (its
+inverse), 
+ancillas
+ is a (0 to 256), 
+garbage
+ is g (0 to a, default 0), and 
+ops
+ lists
+X, CX and CCX gates on local wires: 0&ndash;7 the input byte x (local b = bit b), 8&ndash;15 the target byte y, 16 to 15 + a its
+ancillas. The first g ancillas (local 16 to 15 + g) are garbage outputs. A block computes y &rarr; y &oplus; S(x) (or
+S
+&minus;1
+(x)) and must return every non-garbage ancilla to 0; a garbage block may leave on its garbage wires any values
+that depend on x alone, for example the AND gates of its S-box circuit, so that they can be undone later with no new Toffoli gates
+spent on a separate clean-up.
+Outer records are X and CX gates on the global wires and 
+["CALL", j, m]
+ / 
+["UNCALL", j, m]
+. The list
+m gives, for every local wire of block j in order, the global wire it is placed on: exactly 16 + a distinct wires, and every
+local ancilla must be placed on a workspace wire. CALL runs the block's gates in order on those wires; UNCALL runs them in
+reverse order, which is the inverse circuit. Calls may reuse workspace wires one after another.
+Toffoli gates may appear only inside blocks.
+ Everything nonlinear in AES is the S-box, so every Toffoli gate of a
+circuit lives in a declared, exhaustively tested S-box block; the rest of the circuit is linear.
+Caps: 64 MiB of JSON; at most 16,384 qubits; 1,000,000 outer records; 8,192 CALL and UNCALL records together; 5,000,000
+gates after expanding every call; 32 blocks, each with at most 256 ancillas and 16,384 gates, and 100,000 block gates in total;
+32,768 atoms in the replay (below). Before the JSON is decoded the file may hold at most 1,250,000 arrays and objects,
+2,500,000 quotation marks and 8,000,000 commas. Unknown keys, duplicate keys, booleans or floats in place of integers and
+anything not listed here are rejected.
+The QArena baselines (
+site/baselines/aes_*.json
+) and their generator 
+site/tools/gen_aes.py
+ are
+complete worked examples of both block kinds, garbage blocks, CALL and UNCALL.
+Validation
+The check is exact. It proves the map for every K, P and Y, so a circuit that is wrong on a single input is rejected. It
+has three steps.
+Every block is run on all 65,536 pairs (x, y).
+ With the ancillas at 0, the verifier simulates the block on every input
+byte x and every target byte y at once (one 65,536-bit integer per wire). The block must leave x unchanged, put y &oplus; S(x)
+(or S
+&minus;1
+(x)) on the targets, return every non-garbage ancilla to 0, and leave on each garbage wire a function of x
+alone. Testing only y = 0 is not enough: a block that starts with a CNOT from target bit 0 to target bit 1 passes every y = 0
+test but leaves garbage when it is used to clean up a computed S-box output; the full-pair test rejects it.
+The circuit is replayed symbolically.
+ Every wire holds an XOR of named Boolean functions, called atoms: the constant 1,
+the original value of each key, plaintext and output wire, and one atom per output bit of each distinct S-box application. X adds
+the constant, CX adds one wire's expression to another. A CALL requires every ancilla it uses to hold 0, and XORs the eight output
+atoms of S (or S
+&minus;1
+) applied to the eight input expressions into the targets; an application with the same kind and
+the same eight input expressions always gets the same atoms. A garbage block's garbage wires get fresh atoms named by the block and
+its input expressions. An UNCALL requires exactly those garbage atoms on the garbage wires (left by an earlier CALL with the same
+input expressions) and 0 on the other ancillas; it XORs the S-box outputs into the targets again and clears the garbage. One
+rewrite connects the two kinds: S
+&minus;1
+ applied to exactly the eight output atoms of one S application, in order,
+gives back that application's input expressions, and S applied to the outputs of one S
+&minus;1
+ application likewise.
+This is what in-place SubBytes needs (compute S(x) into a free byte, then clear x with S
+&minus;1
+).
+The result is compared with FIPS 197.
+ The verifier evaluates KeyExpansion and Cipher in the same algebra, with
+SubBytes and SubWord as S applications, and accepts if and only if every output wire holds its own atom &oplus; the ciphertext
+bit, every key and plaintext wire holds exactly its own atom and every workspace wire holds 0.
+Equal expressions are equal Boolean functions, and X, CNOT and Toffoli gates permute basis states without phases, so an accepted
+circuit implements the map exactly, on superpositions too. The converse does not hold: the algebra does not know AES's algebraic
+identities, so some correct circuits are rejected. Any linear rewriting is fine (MixColumns, AddRoundKey, the key schedule and
+the routing of bytes can be done in any order and any CNOT network, in place or not), but the S-box must be computed by declared
+blocks whose input expressions match the reference's SubBytes inputs, and S-box outputs computed some other way, or garbage
+reused across different inputs, are not recognized. When the replay fails, the message names the first AES S-box input
+(round and byte, or key expansion word and byte) that the circuit never fed to an S block.
+The verifier is standard-library Python. A second program, written separately from the specification
+(
+site/tests/aes_indep.py
+: NumPy byte arrays over all input pairs for the blocks, Python sets of atoms in the replay, its own
+FIPS 197 implementation and its own Toffoli-depth expansion), is compared with it on every baseline and on mutated files.
+Scoring
+Lexicographic, all minimized:
+Toffoli gates
+: the number of CCX gates in the fully expanded circuit, every CALL and UNCALL counted with its block's
+gates, key expansion and every clean-up included.
+Toffoli depth
+: every wire starts at level 0. Going through the expanded gates in order (an UNCALL's gates in reverse
+order), a gate takes the largest level among its wires, plus 1 if it is a Toffoli gate, and gives that level to all of its wires,
+controls included. The largest level at the end is the Toffoli depth. CNOT gates pass dependencies on without adding to them,
+and calls are not barriers. It is neither the T-depth nor the full circuit depth.
+Qubits
+: k + 256 + A, with A the declared workspace whether used or not.
+Ties are ranked by submission number (lower first). The total number of expanded gates is shown but not ranked.

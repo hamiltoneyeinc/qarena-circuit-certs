@@ -1,0 +1,41 @@
+{
+ "board": "intsqrt",
+ "instance": "isqrt-n16-a16",
+ "best_per_user": [
+  {
+   "id": 1877,
+   "number": 2,
+   "user": "qarena-baseline",
+   "created": "2026-11-18T01:45:37Z",
+   "score": {
+    "toffoli": 126,
+    "gates": 498,
+    "ancillas": 3
+   }
+  },
+  {
+   "id": 2381,
+   "number": 14,
+   "user": "yicheng2",
+   "created": "2026-11-23T01:30:08Z",
+   "score": {
+    "toffoli": 126,
+    "gates": 498,
+    "ancillas": 3
+   }
+  }
+ ],
+ "record_progression": [
+  {
+   "id": 1877,
+   "number": 2,
+   "user": "qarena-baseline",
+   "created": "2026-11-18T01:45:37Z",
+   "score": {
+    "toffoli": 126,
+    "gates": 498,
+    "ancillas": 3
+   }
+  }
+ ]
+}

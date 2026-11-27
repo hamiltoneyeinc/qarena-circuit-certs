@@ -1,0 +1,134 @@
+{
+  "isqrt-n16-a16": {
+    "sha256": "0a186dfe78f57fac77a5c624de50a43b51af6302e6565580110f4d6e6f2b0cea",
+    "top_id": 1877,
+    "top_number": 2,
+    "top_user": "qarena-baseline",
+    "top_score": {
+      "toffoli": 126,
+      "gates": 498,
+      "ancillas": 3
+    }
+  },
+  "isqrt-n16-a16-mx": {
+    "sha256": "9cbf4d7871ad616b136b462c6a56e7adec8ff640fbb05581ad7111e3ac96e3d5",
+    "top_id": 1876,
+    "top_number": 1,
+    "top_user": "qarena-baseline",
+    "top_score": {
+      "toffoli": 99,
+      "gates": 636,
+      "ancillas": 9
+    }
+  },
+  "isqrt-n16-a64": {
+    "sha256": "53c1b9f0875af7a6db06a8d5ab95cb5467be368b4c6bc315c870e9837f4f47d1",
+    "top_id": 1879,
+    "top_number": 4,
+    "top_user": "qarena_auto_research",
+    "top_score": {
+      "toffoli": 126,
+      "gates": 498,
+      "ancillas": 3
+    }
+  },
+  "isqrt-n16-a64-mx": {
+    "sha256": "b59b3aded5e0450af837b5692fda3ec1171c0270bc585152a6f4efb78a194e30",
+    "top_id": 1878,
+    "top_number": 3,
+    "top_user": "qarena_auto_research",
+    "top_score": {
+      "toffoli": 99,
+      "gates": 636,
+      "ancillas": 9
+    }
+  },
+  "isqrt-n20-a20": {
+    "sha256": "29e3eb4e266b730747cd3d7e4306ffabc8846b729661fbc7e48cc6a296dca1ba",
+    "top_id": 1881,
+    "top_number": 6,
+    "top_user": "qarena-baseline",
+    "top_score": {
+      "toffoli": 198,
+      "gates": 782,
+      "ancillas": 3
+    }
+  },
+  "isqrt-n20-a20-mx": {
+    "sha256": "da0204363a58809af897b14a2f4dc57bf98acc11861d882deb79d679f9fd1087",
+    "top_id": 1880,
+    "top_number": 5,
+    "top_user": "qarena-baseline",
+    "top_score": {
+      "toffoli": 154,
+      "gates": 1014,
+      "ancillas": 11
+    }
+  },
+  "isqrt-n20-a80": {
+    "sha256": "495f534caa76ec0e78f85e16c938eb7db16badce1c53e960468f4079eac7183d",
+    "top_id": 1883,
+    "top_number": 8,
+    "top_user": "qarena_auto_research",
+    "top_score": {
+      "toffoli": 198,
+      "gates": 782,
+      "ancillas": 3
+    }
+  },
+  "isqrt-n20-a80-mx": {
+    "sha256": "230438e594f4cdacc603fdc30c6e730717a9a8d879f0d11e8d911de892a6963f",
+    "top_id": 1882,
+    "top_number": 7,
+    "top_user": "qarena_auto_research",
+    "top_score": {
+      "toffoli": 154,
+      "gates": 1014,
+      "ancillas": 11
+    }
+  },
+  "rs-q16-t2-a64": {
+    "sha256": "b8c8c9d7a14ef068c791eb37a88df730138f3dfd8a30fefed0b4e33a45ff39e9",
+    "top_id": 3428,
+    "top_number": 19,
+    "top_user": "qarena_auto_research",
+    "top_score": {
+      "toffoli": 104,
+      "gates": 710,
+      "ancillas": 39
+    }
+  },
+  "rs-q16-t2-a64-mx": {
+    "sha256": "09ce6718d0ccf33976dc90733eef90fcd34b2433aa6081451a99b53712732b9d",
+    "top_id": 3495,
+    "top_number": 22,
+    "top_user": "yicheng2",
+    "top_score": {
+      "toffoli": 112,
+      "gates": 698,
+      "ancillas": 21
+    }
+  },
+  "rs-q32-t2-a96": {
+    "sha256": "b8ccb62803e5a2cd95bbe154670cebed18610890fcf70bc97f3f09149ed3d15c",
+    "top_id": 3488,
+    "top_number": 21,
+    "top_user": "qarena_auto_research",
+    "top_score": {
+      "toffoli": 146,
+      "gates": 2036,
+      "ancillas": 34
+    }
+  },
+  "rs-q32-t2-a96-mx": {
+    "sha256": "7cc19e97370c9e7bd41f3815158fbfd46d14f9b773c806a53426171e11831d6f",
+    "top_id": 3519,
+    "top_number": 25,
+    "top_user": "yicheng2",
+    "top_score": {
+      "toffoli": 196,
+      "gates": 1400,
+      "ancillas": 39
+    }
+  }
+}

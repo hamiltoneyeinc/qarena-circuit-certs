@@ -1,0 +1,30 @@
+{
+ "board": "intsqrt",
+ "instance": "isqrt-n16-a16-mx",
+ "best_per_user": [
+  {
+   "id": 1876,
+   "number": 1,
+   "user": "qarena-baseline",
+   "created": "2026-11-18T01:45:37Z",
+   "score": {
+    "toffoli": 99,
+    "gates": 636,
+    "ancillas": 9
+   }
+  }
+ ],
+ "record_progression": [
+  {
+   "id": 1876,
+   "number": 1,
+   "user": "qarena-baseline",
+   "created": "2026-11-18T01:45:37Z",
+   "score": {
+    "toffoli": 99,
+    "gates": 636,
+    "ancillas": 9
+   }
+  }
+ ]
+}
