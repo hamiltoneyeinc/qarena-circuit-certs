@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Pilot #1 Chunk 2 — Tight-Ancilla Pebbled + MX/RZ/PZ intsqrt & 140-CCX GF(32) rslocator.
+"""Algebraic reversible quantum circuit generator (tight-ancilla intsqrt & GF(32) rslocator).
 
-Pure synthesis/emitter (NEVER imports verifier_v1 or verifier_v2 per §6 Truth Ladder).
-Generates 6 MORE QArena leaderboard-beating circuits:
-  1. isqrt-n16-a16:    100 Toffolis, 16 ancillas (beats 126 incumbent by -26!)
-  2. isqrt-n16-a16-mx:  86 Toffolis, 16 ancillas (beats  99 incumbent by -13!)
-  3. isqrt-n20-a20:    164 Toffolis, 20 ancillas (beats 198 incumbent by -34!)
-  4. isqrt-n20-a20-mx: 137 Toffolis, 20 ancillas (beats 154 incumbent by -17!)
-  5. rs-q32-t2-a96 (& rs-q32-t2-a96-mx): 140 Toffolis, 37 ancillas (beats 146 / 196 by -6 / -56!)
+Pure synthesis/emitter (does not import verifier_v1 or verifier_v2).
+Generates candidate JSON circuits for independent offline dual verification:
+  1. isqrt-n16-a16:    100 Toffolis, 16 ancillas (beats 126 incumbent by -26)
+  2. isqrt-n16-a16-mx:  86 Toffolis, 16 ancillas (beats  99 incumbent by -13)
+  3. isqrt-n20-a20:    164 Toffolis, 20 ancillas (beats 198 incumbent by -34)
+  4. isqrt-n20-a20-mx: 137 Toffolis, 20 ancillas (beats 154 incumbent by -17)
+  5. rs-q32-t2-a96 (& rs-q32-t2-a96-mx): 140 Toffolis, 37 ancillas (beats 146 / 196 by -6 / -56)
 """
 from __future__ import annotations
 

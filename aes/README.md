@@ -6,12 +6,12 @@ Independently dual-verified reversible circuit candidates for all **6 QArena `/b
 
 | Board | Archived #1 Baseline (`lb_*.json`) | **Our Candidate** | Reduction | Dual `V1 == Blind V2` |
 |---|---|---|---|---|
-| `aes128-exact-wide-v1` | `a_1800.json`: `12,440` CCX, depth `172`, `8,576` q., `371,136` gates | **`10,940` CCX, depth `82`, `8,028` q., `337,812` gates** | **`-1,500` CCX (`-12.1%`), `-90` depth (`-52.3%`), `-548` q.** | PASS (`12` FIPS/rand + `64`-vec depth) |
-| `aes128-exact-narrow-v1` | `a_1799.json`: `26,496` CCX, depth `3,673`, `896` q. (`512` anc.), `749,648` gates | **`22,280` CCX, depth `3,220`, `896` q. (`512` anc.), `686,000` gates** | **`-4,216` CCX (`-15.9%`), `-453` depth (`-12.3%`)** | PASS (`12` FIPS/rand + `64`-vec depth) |
-| `aes192-exact-wide-v1` | `a_1802.json`: `13,976` CCX, depth `196`, `9,664` q., `420,010` gates | **`12,284` CCX, depth `96`, `9,020` q., `383,175` gates** | **`-1,692` CCX (`-12.1%`), `-100` depth (`-51.0%`), `-644` q.** | PASS (`10` FIPS/rand + `64`-vec depth) |
-| `aes192-exact-narrow-v1` | `a_1801.json`: `31,648` CCX, depth `4,240`, `960` q. (`512` anc.), `898,368` gates | **`27,058` CCX, depth `2,440`, `960` q. (`512` anc.), `783,223` gates** | **`-4,590` CCX (`-14.5%`), `-1,800` depth (`-42.5%`)** | PASS (`10` FIPS/rand + `64`-vec depth) |
-| `aes256-exact-wide-v1` | `a_1804.json`: `17,304` CCX, depth `220`, `11,648` q., `517,624` gates | **`15,196` CCX, depth `112`, `10,796` q., `472,845` gates** | **`-2,108` CCX (`-12.2%`), `-108` depth (`-49.1%`), `-852` q.** | PASS (`10` FIPS/rand + `64`-vec depth) |
-| `aes256-exact-narrow-v1` | `a_1803.json`: `39,376` CCX, depth `5,408`, `1,024` q. (`512` anc.), `1,115,086` gates | **`34,282` CCX, depth `2,828`, `1,024` q. (`512` anc.), `966,757` gates** | **`-5,094` CCX (`-12.9%`), `-2,580` depth (`-47.7%`)** | PASS (`10` FIPS/rand + `64`-vec depth) |
+| `aes128-exact-wide-v1` | `a_1800.json`: `12,440` CCX, depth `172`, `8,576` q., `371,136` gates | **`10,940` CCX, depth `82`, `8,028` q., `337,812` gates** | **`-1,500` CCX (`-12.1%`), `-90` depth (`-52.3%`), `-548` q.** | PASS (`12` FIPS-197/rand vectors) |
+| `aes128-exact-narrow-v1` | `a_1799.json`: `26,496` CCX, depth `3,673`, `896` q. (`512` anc.), `749,648` gates | **`22,280` CCX, depth `3,220`, `896` q. (`512` anc.), `686,000` gates** | **`-4,216` CCX (`-15.9%`), `-453` depth (`-12.3%`)** | PASS (`12` FIPS-197/rand vectors) |
+| `aes192-exact-wide-v1` | `a_1802.json`: `13,976` CCX, depth `196`, `9,664` q., `420,010` gates | **`12,284` CCX, depth `96`, `9,020` q., `383,175` gates** | **`-1,692` CCX (`-12.1%`), `-100` depth (`-51.0%`), `-644` q.** | PASS (`10` FIPS-197/rand vectors) |
+| `aes192-exact-narrow-v1` | `a_1801.json`: `31,648` CCX, depth `4,240`, `960` q. (`512` anc.), `898,368` gates | **`27,058` CCX, depth `2,440`, `960` q. (`512` anc.), `783,223` gates** | **`-4,590` CCX (`-14.5%`), `-1,800` depth (`-42.5%`)** | PASS (`10` FIPS-197/rand vectors) |
+| `aes256-exact-wide-v1` | `a_1804.json`: `17,304` CCX, depth `220`, `11,648` q., `517,624` gates | **`15,196` CCX, depth `112`, `10,796` q., `472,845` gates** | **`-2,108` CCX (`-12.2%`), `-108` depth (`-49.1%`), `-852` q.** | PASS (`10` FIPS-197/rand vectors) |
+| `aes256-exact-narrow-v1` | `a_1803.json`: `39,376` CCX, depth `5,408`, `1,024` q. (`512` anc.), `1,115,086` gates | **`34,282` CCX, depth `2,828`, `1,024` q. (`512` anc.), `966,757` gates** | **`-5,094` CCX (`-12.9%`), `-2,580` depth (`-47.7%`)** | PASS (`10` FIPS-197/rand vectors) |
 
 *Note: Live QArena platform rank and server-side verifier acceptance are reported strictly from official platform receipts upon upload.*
 

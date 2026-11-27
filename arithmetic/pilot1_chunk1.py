@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""Pilot #1 Chunk 1 — Algebraic Reversible Quantum Circuit Synthesizer for QArena intsqrt & rslocator.
+"""Algebraic reversible quantum circuit generator (wide intsqrt & GF(16) rslocator).
 
-Pure synthesis/emitter (NEVER imports verifier_v1 or verifier_v2 per §6 Truth Ladder).
-Generates candidate circuits into /scratch/candidates/ for independent offline dual verification:
-  1. isqrt-n16-a64 (& -mx): 1-CCX-per-carry keep-carry non-restoring square root (~72 Toffolis vs 126 / 99 incumbent!)
-  2. isqrt-n20-a80 (& -mx): 1-CCX-per-carry keep-carry non-restoring square root (~110 Toffolis vs 198 / 154 incumbent!)
-  3. isqrt-n16-a16: hybrid keep-carry pebbling within 16 ancillas (target < 104 Toffolis vs 126 incumbent!)
-  4. isqrt-n20-a20: hybrid keep-carry pebbling within 20 ancillas (target < 168 Toffolis vs 198 incumbent!)
-  5. rs-q16-t2-a64 (& -mx): folded z=[N2==0] into S3'=S3^z + Karatsuba product reuse + 5-AND GF(16) inversion (88 Toffolis vs 104 / 112 incumbent!)
+Pure synthesis/emitter (does not import verifier_v1 or verifier_v2).
+Generates candidate JSON circuits for independent offline dual verification:
+  1. isqrt-n16-a64 (& -mx): keep-carry non-restoring square root (72 Toffolis vs 126 / 99 incumbent)
+  2. isqrt-n20-a80 (& -mx): keep-carry non-restoring square root (110 Toffolis vs 198 / 154 incumbent)
+  3. rs-q16-t2-a64 (& -mx): folded z=[N2==0] into S3'=S3^z + Karatsuba product reuse + 5-AND GF(16) inversion (88 Toffolis vs 104 / 112 incumbent)
 """
 from __future__ import annotations
 

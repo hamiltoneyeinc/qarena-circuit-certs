@@ -1,8 +1,16 @@
 # QArena Fault-Tolerant Reversible Circuit Certificates (`qarena-circuit-certs`)
 
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.24595563-blue.svg)](https://doi.org/10.5281/zenodo.24595563)
+
 Constructive, dual-verified Toffoli-count reductions across **18 exact QArena fault-tolerant benchmark instances**: all 8 integer square-root boards (`intsqrt`), all 4 two-error Reed--Solomon error-locator boards (`rslocator`, $t=2$), and all 6 exact coherent AES encryption oracle boards (`aes`: AES-128, AES-192, and AES-256 in both wide and narrow workspaces).
 
-> **Verification & Scope Discipline:** All comparisons below reference dated offline QArena leaderboard snapshots (`2026-11-27 04:39 ET` for `intsqrt`/`rslocator`; `2026-11-27 07:50 ET` for `aes128`; `2026-11-27 10:29 ET` for `aes192`/`aes256`). None of these circuits is claimed to be globally optimal; they are constructive upper bounds under QArena's exact gate and ancilla specifications. Live platform rank and server-side verifier acceptance are reported strictly from QArena submission receipts upon upload.
+> **Verification & Scope Discipline:** All baseline comparisons below reference dated offline QArena leaderboard snapshots (`2026-11-27 04:39 ET` for `intsqrt`/`rslocator`; `2026-11-27 07:50 ET` for `aes128`; `2026-11-27 10:29 ET` for `aes192`/`aes256`). None of these circuits is claimed to be globally optimal; they are constructive upper bounds under QArena's exact gate and ancilla specifications.
+
+## Live QArena Receipts (`2026-11-27`, Account `christopherhamilton_r`)
+All **18/18** candidates pass QArena's official server verifiers (`intsqrt.py`, `rslocator.py`, `aes.py`) offline; **9/18** are already live Rank `#1` acceptances today (hitting QArena's `3`/problem/UTC-day limit across all three problems), with the remaining `9/18` quota-deferred until the `00:00 UTC` (`7:00 PM ET`) resets:
+- **`intsqrt` (3/8 live `#1` today):** [`#23`](https://qarena.ai/b/intsqrt/s/23) (`isqrt-n20-a80`, `110` CCX), [`#24`](https://qarena.ai/b/intsqrt/s/24) (`isqrt-n16-a64`, `72` CCX), [`#25`](https://qarena.ai/b/intsqrt/s/25) (`isqrt-n20-a80-mx`, `110` CCX).
+- **`rslocator` (3/4 live `#1` today):** [`#26`](https://qarena.ai/b/rslocator/s/26) (`rs-q32-t2-a96`, `140` CCX), [`#27`](https://qarena.ai/b/rslocator/s/27) (`rs-q16-t2-a64`, `88` CCX), [`#28`](https://qarena.ai/b/rslocator/s/28) (`rs-q32-t2-a96-mx`, `140` CCX).
+- **`aes` (3/6 live `#1` today):** [`#14`](https://qarena.ai/b/aes/s/14) (`aes128-exact-wide-v1`, `10,940` CCX, depth `82`), [`#15`](https://qarena.ai/b/aes/s/15) (`aes128-exact-narrow-v1`, `22,280` CCX), [`#16`](https://qarena.ai/b/aes/s/16) (`aes192-exact-wide-v1`, `12,284` CCX, depth `96`).
 
 ## Verified Results Summary (`18 / 18` Boards Dual-Verified Offline)
 
@@ -27,23 +35,28 @@ Constructive, dual-verified Toffoli-count reductions across **18 exact QArena fa
 | `aes` | `aes256-exact-wide-v1` | 17,304 (depth 220, 11,648 q.) | **15,196** | **-12.2%** (-49.1% depth) | depth 112, 472,845 gates | 10,796 q. | NIST Circuits (Milad Nasr) |
 | `aes` | `aes256-exact-narrow-v1` | 39,376 (depth 5,408, 1,024 q.) | **34,282** | **-12.9%** (-47.7% depth) | depth 2,828, 966,757 gates | 1,024 q. | NIST Circuits (Nasr, `umizame`) |
 
-## Quick Standalone Verification (Zero Dependencies)
+## Standalone Verification (Python `3.10+`, Zero External Dependencies)
 
 ```bash
-# 1. Verify cryptographic checksums across the entire repository
+# 1. Verify cryptographic checksums across the entire repository (~1 s; on macOS use: shasum -a 256 -c SHA256SUMS)
 sha256sum -c SHA256SUMS
 python3 arithmetic/check_hashes.py
 
-# 2. Verify all 12 arithmetic boards + 12 incumbents + 26 MX/RZ/PZ tampers (V1 == blind V2)
-python3 arithmetic/verify_all.py --mx-tampers
-
-# 3. Verify all 6 AES boards + 6 baselines + FIPS-197 B/C.1/C.2/C.3 + 24 tampers + determinism
+# 2. Verify all 6 AES boards + 6 baselines + 64 FIPS-197 B/C.1/C.2/C.3 & random vectors + 24 tampers + determinism (~8 s)
 python3 aes/verify_aes_all.py
+
+# 3. Verify all 12 arithmetic boards + 12 incumbents + 26 MX/RZ/PZ tampers (V1 == blind V2; ~8 min on single CPU core)
+python3 arithmetic/verify_all.py --mx-tampers
 ```
 
-## Paper & Methodology Disclosure
+Circuit generators shipped in this repository:
+- `arithmetic/pilot1_chunk1.py` and `arithmetic/pilot1_chunk2.py` deterministically generate all 8 arithmetic candidate JSON files.
+- `aes/build_aes_all_opt.py` deterministically generates all 6 AES-128/192/256 candidate JSON files (and reproduces the earlier `aes/build_aes128_opt.py` outputs byte for byte).
+
+## Paper, Archive & Methodology Disclosure
 - Technical manuscript: `paper/main.pdf`.
-- Methodology: Circuit schedules, algebraic simplifications, and independently authored specification verifiers were developed in a verifier-gated multi-model workflow. Every candidate circuit is accepted strictly upon agreement of two independently authored deterministic verifiers (`V1` and blind `V2`), positive incumbent replays, full-vector simulation, and adversarial tamper suites.
+- Permanent Zenodo archive: [`10.5281/zenodo.24595563`](https://doi.org/10.5281/zenodo.24595563).
+- Methodology: Circuit schedules, algebraic simplifications, and independently authored specification verifiers were developed in a verifier-gated multi-model workflow (not peer-reviewed). Every candidate circuit is accepted strictly upon agreement of two independently authored deterministic verifiers (`V1` and blind `V2`), positive incumbent replays, full-vector simulation, and adversarial tamper suites.
 
 ## Licenses, Attribution & Contact
 - Original Python generators and verifiers: **MIT License** (`LICENSE`).

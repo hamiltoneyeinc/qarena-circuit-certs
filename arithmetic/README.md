@@ -2,13 +2,14 @@
 
 Eight distinct reversible circuits improving all 12 archived QArena board incumbents (`2026-11-27 04:39 ET`) across `intsqrt` (8 boards) and `rslocator t=2` (4 boards) by **4.1% to 44.4%** fewer Toffoli (`CCX`) gates.
 
-## Standalone Replay & Verification
+## Standalone Replay & Verification (Python `3.10+`, ~8 minutes)
 ```bash
 python3 arithmetic/check_hashes.py
 python3 arithmetic/verify_all.py --mx-tampers
 ```
+- **Deterministic Generators:** `pilot1_chunk1.py` (wide `intsqrt` + GF(16) `rslocator`) and `pilot1_chunk2.py` (tight-ancilla `intsqrt` + GF(32) `rslocator`) deterministically emit all 8 candidate JSON files.
 - **Dual Independent Verifiers:** Primary bit-parallel simulator `verifier_v1.py` and independently authored blind specification-only verifier `verifier_v2.py` agree on all 12/12 candidates and all 12/12 archived incumbents (`8` distinct baseline files).
-- **Adversarial Tampers:** Both verifiers reject 7/7 core semantic tampers and 26/26 `MX/RZ/PZ` liveness, inactive-control, and phase-record ordering tampers (`verify_all.py --mx-tampers`).
+- **Adversarial Tampers:** Both verifiers reject all 26/26 `MX/RZ/PZ` liveness, inactive-control, and phase-record ordering tampers (`verify_all.py --mx-tampers`).
 - **Off-Promise Unitarity:** Both `rslocator` circuits (`rs-q16-t2-a64.json` across all `65,536` inputs and `rs-q32-t2-a96.json` across all `1,048,576` inputs) restore all input and ancilla wires cleanly even on unpromised syndrome tuples.
 
 ## Key Constructions

@@ -1,18 +1,26 @@
 cff-version: 1.2.0
+type: software
 message: "If you use these verified quantum circuit constructions or dual verifiers, please cite this release."
-title: "Verified Toffoli-Count Reductions for Reversible Arithmetic and Coherent AES-128 Oracles (qarena-circuit-certs)"
+title: "Verified Toffoli-Count Reductions for Reversible Arithmetic and Coherent AES-128/192/256 Oracles (qarena-circuit-certs)"
 authors:
   - family-names: Hamilton
     given-names: Christopher
     email: christopherhamiltonresearch@gmail.com
+    affiliation: "Independent Researcher"
 date-released: 2026-11-27
-version: "1.0.0"
+version: "1.0.1"
+doi: "10.5281/zenodo.24595563"
+repository-code: "https://github.com/hamiltoneyeinc/qarena-circuit-certs"
+url: "https://doi.org/10.5281/zenodo.24595563"
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"
+abstract: "Constructive, dual-verified Toffoli-count reductions and zero-dependency deterministic verifiers across all 18 exact QArena fault-tolerant circuit benchmarks: 8 intsqrt, 4 rslocator (t=2), and 6 coherent AES-128/192/256 oracle boards."
 keywords:
   - quantum circuits
   - Toffoli count
   - reversible arithmetic
   - AES-128
+  - AES-192
+  - AES-256
   - Reed-Solomon decoding
   - formal verification

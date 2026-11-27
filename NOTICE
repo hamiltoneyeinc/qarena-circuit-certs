@@ -8,52 +8,63 @@ THIRD-PARTY NOTICES AND ATTRIBUTION
 
 2. QArena Upstream Attributions for Candidate Constructions
    - `arithmetic/candidates/rs-q16-t2-a64.json`:
-     Courtesy `X-QArena-Builds-On: rslocator#19` (QArena ID 3428, author `qarena_auto_research`,
-     CC-BY-4.0). Replaces the 16-CCX degeneracy mux by folding z=[N2==0] into S3'=S3^z with
-     Karatsuba product reuse and mirror uncomputation (104 -> 88 CCX).
+     Courtesy `X-QArena-Builds-On: rslocator#19` (https://qarena.ai/b/rslocator/s/19 ,
+     QArena ID 3428, author `qarena_auto_research`, CC-BY-4.0,
+     https://qarena.ai/a/3428.json.license). Replaces the 16-CCX degeneracy mux by
+     folding z=[N2==0] into S3'=S3^z with Karatsuba product reuse and mirror
+     uncomputation (104 -> 88 CCX).
    - `arithmetic/candidates/rs-q32-t2-a96.json`:
-     Direct `X-QArena-Builds-On: rslocator#21` (QArena ID 3488, author `qarena_auto_research`,
-     CC-BY-4.0). Retains 3 intermediate AND-tree wires on ancillas 64..66 for direct mirror
-     inversion (146 -> 140 CCX, 2,036 -> 1,904 ops).
+     Direct `X-QArena-Builds-On: rslocator#21` (https://qarena.ai/b/rslocator/s/21 ,
+     QArena ID 3488, author `qarena_auto_research`, CC-BY-4.0,
+     https://qarena.ai/a/3488.json.license). Retains 3 intermediate AND-tree wires on
+     ancillas 64..66 for direct mirror inversion (146 -> 140 CCX, 2,036 -> 1,904 ops).
    - `arithmetic/candidates/isqrt-*.json`:
      Independent original constructions (no copied incumbent gates or code).
 
-3. Redistributed Archived QArena Incumbents (for Offline Positive-Control Replay Only)
-   - Apache-2.0 (see LICENSE-APACHE-2.0):
-     * `arithmetic/incumbents/a_1876.json` (intsqrt#1, `qarena-baseline`)
-     * `arithmetic/incumbents/a_1877.json` (intsqrt#2, `qarena-baseline`)
-     * `arithmetic/incumbents/a_1880.json` (intsqrt#5, `qarena-baseline`)
-     * `arithmetic/incumbents/a_1881.json` (intsqrt#6, `qarena-baseline`)
-     * `aes/a_1799.json` (aes#1, `aes128-exact-narrow-v1`, `qarena-baseline`)
-     * `aes/a_1800.json` (aes#2, `aes128-exact-wide-v1`, `qarena-baseline`)
-     * `aes/a_1801.json` (aes#3, `aes192-exact-narrow-v1`, `qarena-baseline`)
-     * `aes/a_1802.json` (aes#4, `aes192-exact-wide-v1`, `qarena-baseline`)
-     * `aes/a_1803.json` (aes#5, `aes256-exact-narrow-v1`, `qarena-baseline`)
-     * `aes/a_1804.json` (aes#6, `aes256-exact-wide-v1`, `qarena-baseline`)
-   - CC-BY-4.0 (see LICENSE-DATA):
-     * `arithmetic/incumbents/a_1878.json` (intsqrt#3, `qarena_auto_research`)
-     * `arithmetic/incumbents/a_1879.json` (intsqrt#4, `qarena_auto_research`)
-     * `arithmetic/incumbents/a_1882.json` (intsqrt#7, `qarena_auto_research`)
-     * `arithmetic/incumbents/a_1883.json` (intsqrt#8, `qarena_auto_research`)
-     * `arithmetic/incumbents/a_3428.json` (rslocator#19, `qarena_auto_research`)
-     * `arithmetic/incumbents/a_3488.json` (rslocator#21, `qarena_auto_research`)
-     * `arithmetic/incumbents/a_3495.json` (rslocator#22, `yicheng2`)
-     * `arithmetic/incumbents/a_3519.json` (rslocator#25, `yicheng2`)
+3. Redistributed Archived QArena Incumbents & Leaderboard Snapshots (Offline Controls Only)
+   - Apache-2.0 (see LICENSE-APACHE-2.0; source license notices at https://qarena.ai/a/<id>.json.license):
+     * `arithmetic/incumbents/a_1876.json` (https://qarena.ai/b/intsqrt/s/1 , `qarena-baseline`)
+     * `arithmetic/incumbents/a_1877.json` (https://qarena.ai/b/intsqrt/s/2 , `qarena-baseline`)
+     * `arithmetic/incumbents/a_1880.json` (https://qarena.ai/b/intsqrt/s/5 , `qarena-baseline`)
+     * `arithmetic/incumbents/a_1881.json` (https://qarena.ai/b/intsqrt/s/6 , `qarena-baseline`)
+     * `aes/a_1799.json` (https://qarena.ai/b/aes/s/1 , `aes128-exact-narrow-v1`, `qarena-baseline`)
+     * `aes/a_1800.json` (https://qarena.ai/b/aes/s/2 , `aes128-exact-wide-v1`, `qarena-baseline`)
+     * `aes/a_1801.json` (https://qarena.ai/b/aes/s/3 , `aes192-exact-narrow-v1`, `qarena-baseline`)
+     * `aes/a_1802.json` (https://qarena.ai/b/aes/s/4 , `aes192-exact-wide-v1`, `qarena-baseline`)
+     * `aes/a_1803.json` (https://qarena.ai/b/aes/s/5 , `aes256-exact-narrow-v1`, `qarena-baseline`)
+     * `aes/a_1804.json` (https://qarena.ai/b/aes/s/6 , `aes256-exact-wide-v1`, `qarena-baseline`)
+   - CC-BY-4.0 (see LICENSE-DATA; source license notices at https://qarena.ai/a/<id>.json.license):
+     * `arithmetic/incumbents/a_1878.json` (https://qarena.ai/b/intsqrt/s/3 , `qarena_auto_research`)
+     * `arithmetic/incumbents/a_1879.json` (https://qarena.ai/b/intsqrt/s/4 , `qarena_auto_research`)
+     * `arithmetic/incumbents/a_1882.json` (https://qarena.ai/b/intsqrt/s/7 , `qarena_auto_research`)
+     * `arithmetic/incumbents/a_1883.json` (https://qarena.ai/b/intsqrt/s/8 , `qarena_auto_research`)
+     * `arithmetic/incumbents/a_3428.json` (https://qarena.ai/b/rslocator/s/19 , `qarena_auto_research`)
+     * `arithmetic/incumbents/a_3488.json` (https://qarena.ai/b/rslocator/s/21 , `qarena_auto_research`)
+     * `arithmetic/incumbents/a_3495.json` (https://qarena.ai/b/rslocator/s/22 , `yicheng2`)
+     * `arithmetic/incumbents/a_3519.json` (https://qarena.ai/b/rslocator/s/25 , `yicheng2`)
+   - Dated public QArena leaderboard API snapshots (`arithmetic/snapshots/*.json`, `aes/lb_*.json`)
+     and frozen specification text (`aes/AES_FROZEN_SPEC.txt`) are archived solely as factual
+     references from https://qarena.ai (accessed 2026-11-27).
    - Note on identical-byte pairs: QArena archived submissions `(a_1876, a_1878)`,
      `(a_1877, a_1879)`, `(a_1880, a_1882)`, and `(a_1881, a_1883)` have identical circuit
      bytes because the same baseline circuits were archived under separate submission records
      carrying Apache-2.0 (`qarena-baseline`) and CC-BY-4.0 (`qarena_auto_research`) license
      declarations. Both original attributions and license texts are preserved here verbatim.
 
-4. NIST Circuit Complexity Project AES S-Box Straight-Line Programs
+4. NIST Circuit Complexity Project AES S-Box Straight-Line Programs & FIPS 197-upd1
    - `aes/build_aes_all_opt.py` (and the earlier AES-128-only `aes/build_aes128_opt.py`) is
-     clean-room relative to QArena's AES baselines (`a_1799.json`–`a_1804.json`) and embeds
-     affine AND/XOR masks derived from AES S-box circuits published by the NIST Circuit
-     Complexity Project (https://github.com/usnistgov/Circuits):
+     clean-room relative to QArena's AES baselines (`a_1799.json`–`a_1804.json`) and encodes
+     only the mathematical boolean affine/AND-mask structure derived from two AES S-box
+     straight-line programs published by the NIST Circuit Complexity Project
+     (https://csrc.nist.gov/Projects/circuit-complexity/list-of-circuits and
+     https://github.com/usnistgov/Circuits/tree/master/data/slp/aes/aes-sbox, accessed 2026):
      * `aes-sbox-a28-ad4-g153-gd15-xx125-29.circ.txt` (28 AND, depth 4, credited to Milad Nasr)
      * `aes-sbox-a29-ad5-g184-gd16-xx155-26.circ.txt` (29 AND, depth 5, credited to `umizame`)
      * `aes-sbox-a32-ad7-g103-gd32-xx71-10.circ.txt` (32 AND, NIST Circuit Complexity Project;
        retained only as an unused reference table in `build_aes128_opt.py`)
-   - Note: The `usnistgov/Circuits` repository carries no standalone LICENSE file; original
-     circuit authors and the NIST Circuit Complexity Project are explicitly credited above and
-     in all platform submission notes.
+   - Upstream text files from `usnistgov/Circuits` are not redistributed; the repository carries
+     no standalone LICENSE file, and U.S. government NIST work is public domain under 17 U.S.C. 105
+     while external contributors' circuit algorithms are credited explicitly here, in the paper,
+     and in every QArena upload note.
+   - Test vectors in `aes/verify_aes_all.py` reference NIST FIPS 197-upd1 (May 2023,
+     https://csrc.nist.gov/pubs/fips/197/final, Appendices B, C.1, C.2, and C.3).
