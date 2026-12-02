@@ -1,6 +1,6 @@
 # QArena Fault-Tolerant Reversible Circuit Certificates (`qarena-circuit-certs`)
 
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.24595563-blue.svg)](https://doi.org/10.5281/zenodo.24595563)
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.24595562-blue.svg)](https://doi.org/10.5281/zenodo.24595562)
 
 Constructive, dual-verified Toffoli-count reductions across **18 exact QArena fault-tolerant benchmark instances**: all 8 integer square-root boards (`intsqrt`), all 4 two-error Reed--Solomon error-locator boards (`rslocator`, $t=2$), and all 6 exact coherent AES encryption oracle boards (`aes`: AES-128, AES-192, and AES-256 in both wide and narrow workspaces).
 
@@ -55,7 +55,7 @@ Circuit generators shipped in this repository:
 
 ## Paper, Archive & Methodology Disclosure
 - Technical manuscript: `paper/main.pdf`.
-- Permanent Zenodo archive: [`10.5281/zenodo.24595563`](https://doi.org/10.5281/zenodo.24595563).
+- Permanent Zenodo archive: [`10.5281/zenodo.24595562`](https://doi.org/10.5281/zenodo.24595562).
 - Methodology: Circuit schedules, algebraic simplifications, and independently authored specification verifiers were developed in a verifier-gated multi-model workflow (not peer-reviewed). Every candidate circuit is accepted strictly upon agreement of two independently authored deterministic verifiers (`V1` and blind `V2`), positive incumbent replays, full-vector simulation, and adversarial tamper suites.
 
 ## Licenses, Attribution & Contact
