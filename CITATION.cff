@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-message: "If you use these verified quantum circuit constructions or dual verifiers, please cite this release."
+message: "If you use these verified quantum circuit constructions or dual verifiers, please cite this release (version DOI 10.5281/zenodo.25334770; evergreen Concept DOI 10.5281/zenodo.24595562). Mixed licenses: original Python code under MIT (LICENSE); original candidate circuits and manuscript under CC-BY-4.0 (LICENSE-DATA); redistributed archived QArena baselines preserve Apache-2.0 (LICENSE-APACHE-2.0) or CC-BY-4.0 (see NOTICE)."
 title: "Verified Toffoli-Count Reductions for Reversible Arithmetic and the Coherent AES-128/192/256 Oracle Family on QArena"
 authors:
   - family-names: Hamilton
@@ -13,9 +13,11 @@ version: "1.1.0"
 doi: "10.5281/zenodo.25334770"
 repository-code: "https://github.com/hamiltoneyeinc/qarena-circuit-certs"
 url: "https://doi.org/10.5281/zenodo.25334770"
-license: MIT
-license-url: "https://opensource.org/licenses/MIT"
-abstract: "QArena hosts exact, self-contained reversible-circuit benchmarks with deterministic verifiers, which removes the interface ambiguities that make published quantum arithmetic and cipher costs hard to compare. This paper reports constructive Toffoli-count reductions on all 18 instances of three QArena fault-tolerant suites: the eight integer square-root boards, the four two-error Reed-Solomon error-locator boards, and the six exact coherent AES encryption oracle boards (AES-128, AES-192 and AES-256, each in a wide and a narrow workspace). A keep-carry non-restoring recursion reaches h(h+1) Toffolis for the square root (72 at n=16, 110 at n=20), which is 11.0% to 44.4% below the archived incumbents. Folded fallback handling and mirror uncomputation give 88 and 140 Toffolis for the GF(16) and GF(32) locators. For AES, conjugated leaf-product S-boxes derived from two straight-line programs of the NIST Circuit Complexity Project, combined with round-overlap and column-streamed scheduling, reduce Toffoli counts by 12.1% to 15.9% and Toffoli depth by up to 52.3%: 10,940 (wide) and 22,280 (narrow) for AES-128, 12,284 and 27,058 for AES-192, and 15,196 and 34,282 for AES-256. Every circuit is accepted by two independently authored deterministic verifiers, replayed against the archived incumbents, simulated gate by gate on 64 FIPS 197 and random vectors, and tested against 50 adversarial tampers that both verifiers reject. The circuits are constructive upper bounds under QArena's exact interface, not optimality claims."
+license:
+  - MIT
+  - CC-BY-4.0
+  - Apache-2.0
+abstract: "QArena hosts exact, self-contained reversible-circuit benchmarks with deterministic verifiers, which removes the interface ambiguities that make published quantum arithmetic and cipher costs hard to compare. This paper reports constructive Toffoli-count reductions on all 18 instances of three QArena fault-tolerant suites: the eight integer square-root boards, the four two-error Reed-Solomon error-locator boards, and the six exact coherent AES encryption oracle boards (AES-128, AES-192 and AES-256, each in a wide and a narrow workspace). A keep-carry non-restoring recursion reaches h(h+1) Toffolis for the square root (72 at n=16, 110 at n=20), which is 11.0% to 44.4% below the archived incumbents. Folded fallback handling and mirror uncomputation give 88 and 140 Toffolis for the GF(16) and GF(32) locators. For AES, conjugated leaf-product S-boxes derived from two straight-line programs of the NIST Circuit Complexity Project, combined with round-overlap and column-streamed scheduling, reduce Toffoli counts by 12.1% to 15.9% and Toffoli depth by up to 52.3%: 10,940 (wide) and 22,280 (narrow) for AES-128, 12,284 and 27,058 for AES-192, and 15,196 and 34,282 for AES-256. Every circuit is accepted by two independently authored deterministic verifiers and replayed against the archived incumbents, with 64 gate-by-gate FIPS 197 and random-vector simulations across the six AES candidates (12 per AES-128 board and 10 per AES-192/256 board) and 50 adversarial tampers (24 AES and 26 arithmetic) rejected by both verifiers. The circuits are constructive upper bounds under QArena's exact interface, not optimality claims."
 keywords:
   - quantum circuits
   - Toffoli count

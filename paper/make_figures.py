@@ -347,7 +347,8 @@ def paired_barh(ax, rows, old_key, new_key, label_fmt, bar_h=0.36, floor=0.0):
     ax.barh([y + bar_h / 2 for y in ys], [r[new_key] - floor for r in rows], left=floor, height=bar_h,
             color=BLUE, edgecolor=BLACK, linewidth=0.5, zorder=3)
     for y, r in zip(ys, rows):
-        ax.text(r[new_key], y + bar_h / 2, "  " + label_fmt(r), ha="left", va="center", zorder=5)
+        anchor = max(r[old_key], r[new_key])
+        ax.text(anchor, y + bar_h * 0.15, "  " + label_fmt(r), ha="left", va="center", zorder=5)
     ax.set_yticks(ys)
     ax.set_yticklabels([r["instance"] for r in rows])
     ax.set_ylim(len(rows) - 0.4, -0.6)
@@ -357,23 +358,23 @@ def paired_barh(ax, rows, old_key, new_key, label_fmt, bar_h=0.36, floor=0.0):
 
 # ------------------------------------------------------------------ Figure 1
 def fig1_toffoli_reductions(arith: list[dict], aes: list[dict], png: bool) -> None:
-    height = 3.65
+    height = 3.20
     fig = plt.figure(figsize=(WIDTH, height))
 
     # (a) Twelve arithmetic boards.
-    ax = add_axes_inches(fig, 1.15, 0.46, 2.00, 2.55)
+    ax = add_axes_inches(fig, 1.15, 0.42, 2.05, 2.18)
     paired_barh(ax, arith, "incumbent", "ours", lambda r: f"{r['ours']} ({r['pct']:+.1f}%)")
-    ax.set_xlim(0, 320)
+    ax.set_xlim(0, 385)
     ax.set_xticks([0, 50, 100, 150, 200])
     ax.set_xlabel("Toffoli (CCX) count")
     ax.set_title("(a) intsqrt and rslocator, 12 boards")
     add_grid(ax)
 
     # (b) Six AES boards.
-    ax = add_axes_inches(fig, 4.60, 0.46, 1.35, 2.55)
+    ax = add_axes_inches(fig, 4.55, 0.42, 1.55, 2.18)
     aes_k = [{**r, "ours_k": r["ours"] / 1000.0, "base_k": r["baseline"] / 1000.0} for r in aes]
     paired_barh(ax, aes_k, "base_k", "ours_k", lambda r: f"{r['ours']:,} ({r['pct']:+.1f}%)", bar_h=0.34)
-    ax.set_xlim(0, 72)
+    ax.set_xlim(0, 88)
     ax.set_xticks([0, 10, 20, 30, 40])
     ax.set_xlabel("Toffoli (CCX) count, thousands")
     ax.set_title("(b) aes, 6 boards")
