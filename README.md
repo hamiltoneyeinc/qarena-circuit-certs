@@ -3,7 +3,7 @@
 **Author:** Christopher Hamilton (Independent Researcher, ORCID [0009-0007-5367-8615](https://orcid.org/0009-0007-5367-8615))  
 **Contact:** `christopherhamiltonresearch@gmail.com`  
 **Zenodo DOI (`v1.1.0`):** [`10.5281/zenodo.25334770`](https://doi.org/10.5281/zenodo.25334770) (Concept DOI: [`10.5281/zenodo.24595562`](https://doi.org/10.5281/zenodo.24595562); previous `v1.0.1`: [`10.5281/zenodo.24598971`](https://doi.org/10.5281/zenodo.24598971))  
-**Preprint PDF (13 pages, v1.1.0):** [`paper/main.pdf`](paper/main.pdf) (SHA-256 `554f442aa45dce4c186bcb74d27008241c9f06d26fad78db754933b73b28a6c6`; [LaTeX source](paper/main.tex), [bibliography](paper/references.bib), [figure script](paper/make_figures.py))
+**Preprint PDF (13 pages, v1.1.0):** [`paper/main.pdf`](paper/main.pdf) (SHA-256 `86f640503db898d2a1147bd696b29587881eb84e13e654adaf9f72f1d56c05fc`; [LaTeX source](paper/main.tex), [bibliography](paper/references.bib), [figure script](paper/make_figures.py))
 
 ## Abstract
 

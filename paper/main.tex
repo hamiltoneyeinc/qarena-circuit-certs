@@ -263,7 +263,7 @@ Board & \ccx{} & Depth & Qubits & Gates & \ccx{} & Depth & Qubits & Gates & \ccx
 \section{Verified Results}
 \label{sec:results}
 
-Table~\ref{tab:summary} collects the 18 boards. Every row rests on the same evidence: two independently authored deterministic verifiers accept the candidate, both verifiers accept the archived incumbent with its published count, and both reject every tamper of Section~\ref{sec:tampers}. Internal multi-model code and specification reviews were conducted during development, but they are not peer review, and no claim in this paper rests on them.
+Table~\ref{tab:summary} collects the 18 boards. On every row, two independently authored deterministic verifiers accept the candidate and the archived incumbent with its published count, and both verifiers reject the suite tamper tests of Section~\ref{sec:tampers} (26 mutations on the two tight \texttt{-mx} arithmetic candidates and 24 AES mutations across all three key sizes). Internal multi-model code and specification reviews were conducted during development, but they are not peer review, and no claim in this paper rests on them.
 
 \begin{table}[!htbp]
 \centering
@@ -304,12 +304,12 @@ Suite & Instance & Inc.\ \ccx{} & Ours & Change & Depth or ops & Qubits or anc. 
 
 For the arithmetic suites, the primary bit-parallel verifier $V_1$ (\path{arithmetic/verifier_v1.py}) and the independently authored blind specification-only verifier $V_2$ (\path{arithmetic/verifier_v2.py}) agree on all 12 of 12 candidates and all 12 of 12 archived incumbents, including the Toffoli count, gate count, ancilla count and measurement count of each file. The driver \path{arithmetic/verify_all.py} pins both verifiers by SHA-256 before it runs them.
 
-For AES, $V_1$ (\path{aes/verifier_aes_v1.py}) and blind $V_2$ (\path{aes/verifier_aes_v2.py}) agree on all 6 of 6 candidates and all 6 of 6 archived baselines. Each verifier runs every S-box block exhaustively on all 65,536 $(x,y)$ pairs, replays the full circuit symbolically against FIPS~197 \citep{fips197}, and independently computes the exact Toffoli depths 82, 3,220, 96, 2,440, 112 and 2,828. The driver \path{aes/verify_aes_all.py} also matches every baseline against its snapshot file, simulates every candidate gate by gate on 64 test vectors (FIPS~197 Appendices~B, C.1, C.2 and C.3, zero and all-ones inputs, and random keys, plaintexts and nonzero initial targets), for 38,345,744 gate updates in total, and regenerates all six candidate files byte for byte from the generator.
+For AES, $V_1$ (\path{aes/verifier_aes_v1.py}) and blind $V_2$ (\path{aes/verifier_aes_v2.py}) agree on all 6 of 6 candidates and all 6 of 6 archived baselines. Each verifier runs every S-box block exhaustively on all 65,536 $(x,y)$ pairs, replays the full circuit symbolically against FIPS~197 \citep{fips197}, and independently computes the exact Toffoli depths 82, 3,220, 96, 2,440, 112 and 2,828. The driver \path{aes/verify_aes_all.py} also matches every baseline against its snapshot file, performs 64 gate-by-gate simulations across the six candidates (12 per AES-128 board and 10 per AES-192/256 board, covering FIPS~197 Appendices~B, C.1, C.2 and C.3, zero and all-ones inputs, and random keys, plaintexts and nonzero initial targets), for 38,345,744 gate updates in total, and regenerates all six candidate files byte for byte from the generator.
 
 \subsection{Adversarial Tampers}
 \label{sec:tampers}
 
-The arithmetic driver, run with \texttt{--mx-tampers}, applies 13 mutations to each of the two tight \texttt{-mx} candidates: deleting a phase record, measuring a live or input wire, acting on a dead wire with \texttt{CX} or \ccx{} as target or control, inserting \texttt{PZ} records with nonexistent, descending or duplicate bit lists, and dropping a \texttt{PZ} repair. Both verifiers reject all 26 of 26 tampers.
+The arithmetic driver, run with \texttt{-{}-mx-tampers}, applies 13 mutations to each of the two tight \texttt{-mx} candidates: deleting a phase record, measuring a live or input wire, acting on a dead wire with \texttt{CX} or \ccx{} as target or control, inserting \texttt{PZ} records with nonexistent, descending or duplicate bit lists, and dropping a \texttt{PZ} repair. Both verifiers reject all 26 of 26 tampers.
 
 The AES driver applies 24 tampers across the three key sizes: flipped output, key, plaintext and ancilla wires; a 513-ancilla declaration; an S-box output bit flip; a dirty block ancilla; garbage that depends on $y$; a missing \texttt{UNCALL}; a top-level \ccx; a \texttt{CALL} on a dirty ancilla; an \texttt{UNCALL} with a changed input; a repeated-wire \texttt{CX}; a target-to-target \texttt{CX} inside a block; an ancilla mapped onto a key wire; Boolean and float wire indices; an unknown JSON key; and a duplicate JSON key. Both verifiers reject all 24 of 24. In total, 50 of 50 tampers are rejected by both verifiers, and no tamper is rejected by only one of them.
 
@@ -383,7 +383,7 @@ Step 2 prints \texttt{ALL\_AES\_CHECKS\_PASSED} and step 3 prints \texttt{VERIFY
 \section{Version History}
 \label{sec:history}
 
-Table~\ref{tab:history} records the released versions. No circuit file, verifier, generator, snapshot or arithmetic manifest digest changed between them; v1.1.0 updates the manuscript, its figures, its bibliography, release metadata and root \path{SHA256SUMS} only.
+Table~\ref{tab:history} records the released versions. Between v1.0.1 and v1.1.0, no circuit file, verifier, generator, snapshot or arithmetic manifest digest changed; v1.1.0 updates the manuscript, its figures, its bibliography, release metadata and root \path{SHA256SUMS} only.
 
 \begin{table}[!htbp]
 \centering
