@@ -1,0 +1,419 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancyhdr}
+\usepackage[authoryear,round]{natbib}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{HTML}{0071BC}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Verified Toffoli-Count Reductions for Reversible Arithmetic and the Coherent AES-128/192/256 Oracle Family on QArena},
+  pdfauthor={Christopher Hamilton},
+  pdfsubject={Version 1.1.0, doi:10.5281/zenodo.25334770}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Verified Toffoli-Count Reductions on QArena}
+\fancyhead[R]{\small C. Hamilton, v1.1.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\emergencystretch=2em
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\tabcolsep}{5pt}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\GF}[1]{\mathrm{GF}(#1)}
+\newcommand{\ccx}{\texttt{CCX}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Verified Toffoli-Count Reductions for Reversible Arithmetic\\
+and the Coherent AES-128/192/256 Oracle Family on QArena}
+
+\author{Christopher Hamilton\\
+\small Independent Researcher\\
+\small ORCID \href{https://orcid.org/0009-0007-5367-8615}{0009-0007-5367-8615}\\
+\small \href{mailto:christopherhamiltonresearch@gmail.com}{\texttt{christopherhamiltonresearch@gmail.com}}}
+
+\date{December 17, 2026 (v1.1.0; first released November 27, 2026)\\[2pt]
+\small \doi{10.5281/zenodo.25334770}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+QArena hosts exact, self-contained reversible-circuit benchmarks with deterministic verifiers, which removes the interface ambiguities that make published quantum arithmetic and cipher costs hard to compare. This paper reports constructive Toffoli-count reductions on all 18 instances of three QArena fault-tolerant suites: the eight integer square-root boards, the four two-error Reed-Solomon error-locator boards, and the six exact coherent AES encryption oracle boards (AES-128, AES-192 and AES-256, each in a wide and a narrow workspace). A keep-carry non-restoring recursion reaches $h(h+1)$ Toffolis for the square root ($72$ at $n=16$, $110$ at $n=20$), which is 11.0\% to 44.4\% below the archived incumbents. Folded fallback handling and mirror uncomputation give 88 and 140 Toffolis for the $\GF{16}$ and $\GF{32}$ locators. For AES, conjugated leaf-product S-boxes derived from two straight-line programs of the NIST Circuit Complexity Project, combined with round-overlap and column-streamed scheduling, reduce Toffoli counts by 12.1\% to 15.9\% and Toffoli depth by up to 52.3\%: 10,940 (wide) and 22,280 (narrow) for AES-128, 12,284 and 27,058 for AES-192, and 15,196 and 34,282 for AES-256. Every circuit is accepted by two independently authored deterministic verifiers, replayed against the archived incumbents, simulated gate by gate on 64 FIPS 197 and random vectors, and tested against 50 adversarial tampers that both verifiers reject. The circuits are constructive upper bounds under QArena's exact interface, not optimality claims.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Comparing quantum arithmetic and cipher circuit costs across papers is fragile. Published constructions differ in input and output conventions (classical or quantum plaintext), uncomputation rules (measurement-based or coherent), key-schedule inclusion, and ancilla accounting \citep{grassl2016, jaques2020, liao2025}. Two circuits with the same headline Toffoli count can solve different problems. QArena \citep{qarena2026} removes this ambiguity: every board states one exact map, one gate set, one workspace cap and one deterministic verifier, and a submission is either accepted on every input or rejected.
+
+We contribute reproducible circuit families for all 18 boards of three QArena suites, together with the generators and two independently authored verifiers that verify them. Table~\ref{tab:suites} states the three exact maps. For the integer square root, a keep-carry recursion reaches exactly $h(h+1)$ Toffolis in the wide cells and new pebbling schedules in the tight cells. For the Reed-Solomon locators, algebraic folding of the degenerate case and mirror uncomputation remove 6 to 56 Toffolis per board. For AES, a conjugated leaf-product S-box with 43 Toffolis and two scheduling ideas reduce every archived baseline by 12.1\% to 15.9\% in Toffoli count. Figure~\ref{fig:reductions} shows all 18 reductions.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}L{1.5cm}L{6.3cm}L{3.6cm}L{3.5cm}@{}}
+\toprule
+Suite (boards) & Exact map & Workspace caps & Gate set \\
+\midrule
+\texttt{intsqrt} (8) & $|x\rangle|0^h\rangle|0^A\rangle \mapsto |x\rangle|\lfloor\sqrt{x}\rfloor\rangle|0^A\rangle$ for all $x \in [0,2^n)$, $n \in \{16,20\}$, $h = n/2$ & wide $A \le 4n$; tight $A \le n$ & \texttt{X}, \texttt{CX}, \ccx; the \texttt{-mx} boards also allow \texttt{MX}, \texttt{RZ}, \texttt{PZ} \\
+\addlinespace
+\texttt{rslocator} (4) & $|S_1,S_2,S_3,S_4\rangle|0^{2m}\rangle|0^A\rangle \mapsto |S_1,S_2,S_3,S_4\rangle|\lambda_1,\lambda_2\rangle|0^A\rangle$ over $\GF{2^4}$ ($z^4+z+1$, 23,851 promised syndromes) and $\GF{2^5}$ ($z^5+z^2+1$, 447,827 promised syndromes) & $A \le 64$ ($m=4$); $A \le 96$ ($m=5$) & unitary and \texttt{-mx} \\
+\addlinespace
+\texttt{aes} (6) & $|K\rangle|P\rangle|Y\rangle|0^A\rangle \mapsto |K\rangle|P\rangle|Y \oplus \mathrm{AES}_K(P)\rangle|0^A\rangle$ for every key, plaintext and target, with the full FIPS~197 key expansion inside the circuit, $N_k \in \{4,6,8\}$, $N_r \in \{10,12,14\}$ & wide: at most 16,384 qubits in total; narrow: $A \le 512$ (896, 960 or 1,024 qubits) & \texttt{X}, \texttt{CX}, \ccx; every \ccx{} inside a declared S-box block \\
+\bottomrule
+\end{tabular}
+\caption{The three QArena suites and their exact maps. Every board ranks Toffoli count first; the \texttt{aes} boards rank Toffoli depth second and total qubits $k + 256 + A$ third. Workspace must return to zero on every input, and the \texttt{aes} verifier proves the map for every key, plaintext and target.}
+\label{tab:suites}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_toffoli_reductions.pdf}
+\caption{Toffoli counts of the archived rank-1 incumbents and of this work on all 18 boards. (a) The 12 arithmetic boards; the \texttt{-mx} boards allow measurement-based uncomputation, while our wide \texttt{intsqrt} and both $\GF{2^m}$ circuits beat their incumbents without any measurement. (b) The six AES boards, in thousands of Toffolis. Every count is recomputed from the circuit files in \texttt{arithmetic/} and \texttt{aes/} by \texttt{paper/make\_figures.py}, and every incumbent value is matched against the dated snapshot files.}
+\label{fig:reductions}
+\end{figure}
+
+The rest of the paper follows the suites. Section~\ref{sec:scope} fixes the cost model and the scope. Sections~\ref{sec:isqrt} to \ref{sec:aes} describe the constructions, Section~\ref{sec:results} the verification evidence, and Sections~\ref{sec:related} to \ref{sec:history} the related work, conclusions, reproduction commands and version history.
+
+\section{Scope and Interfaces}
+\label{sec:scope}
+
+QArena scores lexicographically. The first key is the number of \ccx{} gates in the fully expanded circuit. For \texttt{aes}, the second key is the Toffoli depth: every wire starts at level 0, each gate takes the largest level among its wires plus one if it is a Toffoli gate, and gives that level to all of its wires, controls included. The third key is the total qubit count $k + 256 + A$ with $A$ the declared workspace. Total gate counts are shown but not ranked. For \texttt{intsqrt} and \texttt{rslocator}, the published fields are Toffoli count, total gates and ancillas.
+
+The \texttt{aes} verifier is exact. It runs every declared S-box block on all 65,536 input pairs $(x,y)$, replays the outer circuit symbolically as XORs of named Boolean atoms, and accepts only if every output wire holds its own atom XOR the FIPS~197 ciphertext bit, every key and plaintext wire holds its own atom, and every workspace wire holds 0. Because \texttt{X}, \texttt{CX} and \ccx{} permute basis states without phases, an accepted circuit implements the map exactly on superpositions as well. Our arithmetic verifiers are exhaustive on all $2^n$ and $2^{4m}$ inputs, and on the \texttt{-mx} boards they also check measured-wire liveness, inactive controls and the ordering of phase records.
+
+None of the circuits is claimed to be asymptotically or absolutely optimal. They are constructive upper bounds under QArena's exact specifications. AES circuits under different oracle models, such as measurement-based uncomputation \citep{jaques2020} or composite-field in-place S-boxes that minimize the depth-width product ($DW = 65{,}280$ for AES-128 in \citealt{liao2025}), are not directly comparable to QArena's \texttt{aes-xor-v1} interface, and we make no cross-model comparison.
+
+All baseline comparisons reference dated offline leaderboard snapshots archived in the repository: 2026-11-27 04:39 ET for the arithmetic boards, 07:50 ET for AES-128 and 10:29 ET for AES-192 and AES-256. The snapshot files record the creation time of each archived submission, not the capture time, which is recorded only in the repository documentation. Live platform rank and official server-side acceptance are reported strictly from platform receipts in Section~\ref{sec:receipts}.
+
+\section{Integer Square Root}
+\label{sec:isqrt}
+
+In the non-restoring binary integer square root \citep{munozcoreas2018}, step $k \in \{1,\dots,h\}$ appends two bits of $x$ to the signed remainder $R_{k-1}$, adds $4Q_{k-1}+3$ if $R_{k-1}<0$ or subtracts $4Q_{k-1}+1$ if $R_{k-1}\ge 0$, and outputs the root bit $y_{h-k} = [R_k \ge 0]$. Table~\ref{tab:arith} lists every arithmetic board, our circuit and the incumbent it replaces.
+
+\subsection{Keep-Carry Recursion}
+\label{sec:keepcarry}
+
+By induction the signed remainder satisfies $-(2^{k+2}-3) \le R_k \le 2^{k+2}-2$. This bound eliminates the redundant sign-extension bit at every step $k \ge 1$, so the whole recursion runs modulo $2^{k+3}$. It also simplifies the operand bits to $b_0 = b_1 = 1$, $b_2 = 0$ for $k \ge 2$, and $b_j = y_{h-k+j-2} \oplus y_{h-k}$ otherwise. Keeping every carry in a clean ancilla costs one forward \ccx{} and one mirror \ccx{} per carry, and the total is exactly $h(h+1)$ Toffolis: 72 Toffolis in 528 op records with 36 ancillas for $n=16$, and 110 Toffolis in 816 op records with 55 ancillas for $n=20$.
+
+The archived wide incumbents use 126 and 198 Toffolis on the unitary boards and 99 and 154 Toffolis on the \texttt{-mx} boards. Because the keep-carry circuits use no measurement, the same two files improve all four wide boards, by 42.9\% and 44.4\% on the unitary boards and by 27.3\% and 28.6\% on the \texttt{-mx} boards. The snapshots also carry a literature-reference submission by the user \texttt{lit-munoz-coreas-thapliyal} with 424 Toffolis at $n=16$ and 608 Toffolis at $n=20$ (2,482 gates, 26 ancillas), derived from the method of \citet{munozcoreas2018}; our counts are $5.89\times$ and $5.53\times$ below it.
+
+\subsection{Tight-Ancilla Pebbling}
+\label{sec:tight}
+
+When the workspace is capped at $A \le n$, keeping all intermediate carries exceeds the budget. On the final step $k=h$, an in-place Cuccaro \texttt{MAJ} carry-only ladder \citep{cuccaro2004} needs only $2h$ Toffolis and 2 scratch ancillas. This leaves $A-3$ persistent ancillas to hold the largest intermediate steps ($k=6,7$ for $n=16$; $k=8,9$ for $n=20$), while earlier steps reuse freed ancillas.
+
+Earlier steps are uncomputed in one of two ways. Unitarily, each carry costs 4 \ccx{} gates, which gives 100 Toffolis at $n=16$ and 164 at $n=20$ with exactly 16 and 20 ancillas. With X-basis measurement and a conditioned \texttt{PZ} phase repair in the style of \citet{gidney2018}, each carry costs 3 \ccx{} gates, which gives 86 Toffolis with 14 \texttt{MX}/\texttt{RZ}/\texttt{PZ} triples at $n=16$ and 137 Toffolis with 27 triples at $n=20$. The reductions against the archived tight incumbents are 20.6\%, 17.2\%, 13.1\% and 11.0\%.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrlr@{}}
+\toprule
+Suite & Instance & Cap $A$ & Anc. & Ops & \ccx{} & \texttt{MX} & Inc.\ \ccx{} & Incumbent (ID, user) & Change \\
+\midrule
+\texttt{intsqrt} & \texttt{isqrt-n20-a80} & 80 & 55 & 816 & 110 & 0 & 198 & 1883, \texttt{qarena\_auto\_research} & $-44.4\%$ \\
+\texttt{intsqrt} & \texttt{isqrt-n16-a64} & 64 & 36 & 528 & 72 & 0 & 126 & 1879, \texttt{qarena\_auto\_research} & $-42.9\%$ \\
+\texttt{intsqrt} & \texttt{isqrt-n20-a80-mx} & 80 & 55 & 816 & 110 & 0 & 154 & 1882, \texttt{qarena\_auto\_research} & $-28.6\%$ \\
+\texttt{intsqrt} & \texttt{isqrt-n16-a64-mx} & 64 & 36 & 528 & 72 & 0 & 99 & 1878, \texttt{qarena\_auto\_research} & $-27.3\%$ \\
+\texttt{intsqrt} & \texttt{isqrt-n16-a16} & 16 & 16 & 680 & 100 & 0 & 126 & 1877, \texttt{qarena-baseline} & $-20.6\%$ \\
+\texttt{intsqrt} & \texttt{isqrt-n20-a20} & 20 & 20 & 1,168 & 164 & 0 & 198 & 1881, \texttt{qarena-baseline} & $-17.2\%$ \\
+\texttt{intsqrt} & \texttt{isqrt-n16-a16-mx} & 16 & 16 & 619 & 86 & 14 & 99 & 1876, \texttt{qarena-baseline} & $-13.1\%$ \\
+\texttt{intsqrt} & \texttt{isqrt-n20-a20-mx} & 20 & 20 & 1,038 & 137 & 27 & 154 & 1880, \texttt{qarena-baseline} & $-11.0\%$ \\
+\midrule
+\texttt{rslocator} & \texttt{rs-q16-t2-a64} & 64 & 39 & 698 & 88 & 0 & 104 & 3428, \texttt{qarena\_auto\_research} & $-15.4\%$ \\
+\texttt{rslocator} & \texttt{rs-q16-t2-a64-mx} & 64 & 39 & 698 & 88 & 0 & 112 & 3495, \texttt{yicheng2} & $-21.4\%$ \\
+\texttt{rslocator} & \texttt{rs-q32-t2-a96} & 96 & 37 & 1,904 & 140 & 0 & 146 & 3488, \texttt{qarena\_auto\_research} & $-4.1\%$ \\
+\texttt{rslocator} & \texttt{rs-q32-t2-a96-mx} & 96 & 37 & 1,904 & 140 & 0 & 196 & 3519, \texttt{yicheng2} & $-28.6\%$ \\
+\bottomrule
+\end{tabular}
+\caption{The 12 arithmetic boards. Anc.\ is the declared workspace of our circuit, Ops the number of op records in the candidate file (including \texttt{MX}, \texttt{RZ} and \texttt{PZ} records), and \texttt{MX} the number of measured wires. Eight distinct files cover the 12 boards, because the unitary wide \texttt{intsqrt} and the two \texttt{rslocator} circuits also win the matching \texttt{-mx} boards. Incumbent IDs and counts come from \texttt{arithmetic/snapshots/} (2026-11-27 04:39 ET); the archived incumbents are redistributed in \texttt{arithmetic/incumbents/}.}
+\label{tab:arith}
+\end{table}
+
+\section{Reed-Solomon Locators}
+\label{sec:rs}
+
+For two-error Reed-Solomon decoding \citep{reed1960} from syndromes $(S_1,S_2,S_3,S_4)$ over $\GF{2^m}$, the Cramer numerators and denominator of the error-locator coefficients $(\lambda_1,\lambda_2)$ are
+\begin{equation}
+  \label{eq:cramer}
+  N_1 = S_1 S_4 + S_2 S_3, \qquad N_2 = S_2 S_4 + S_3^2, \qquad D = S_1 S_3 + S_2^2 .
+\end{equation}
+When at most one error occurs, $N_2 = D = 0$, while $\lambda_1 = S_2/S_1$ if $S_1 \ne 0$ and $\lambda_2 = 0$. Both circuits below are built on archived QArena submissions by \texttt{qarena\_auto\_research} and declare the courtesy attribution \texttt{X-QArena-Builds-On} on upload.
+
+\subsection{GF(16) Folded Fallback}
+\label{sec:gf16}
+
+The archived submission \texttt{rslocator\#19} (ID 3428, CC-BY-4.0, 104 \ccx) handles the $t \le 1$ degeneracy $N_2 = D = 0$ with a 16-\ccx{} conditional multiplexer. We compute the single-bit degeneracy indicator $z = [N_2 = 0]$ with 3 \ccx{} gates and fold it into $S_3' = S_3 \oplus z$ with one \texttt{CNOT} and no Toffoli. This replaces the multiplexer algebraically: $D' = S_1 S_3' + S_2^2$ reduces to $S_1$ whenever $t=1$, and
+\begin{equation}
+  \label{eq:fold}
+  N_1' = (S_1 \oplus S_2)(S_3' \oplus S_4) \oplus D' \oplus N_2 \oplus S_2^2 \oplus S_3^2
+\end{equation}
+reuses a single Karatsuba product \citep{karatsuba1962}, so three $\GF{16}$ multiplications cost 27 \ccx{} gates in total.
+
+Combined with a 5-AND $\GF{16}$ inversion and Bennett mirror uncomputation \citep{bennett1973}, the forward pass, inversion and mirror cost $35 + 18 + 35 = 88$ \ccx{} gates in 698 op records with 39 ancillas. The circuit is clean and unitary on all 65,536 inputs, including the unpromised tuples, so it also wins the \texttt{-mx} board, whose incumbent (\texttt{yicheng2}, ID 3495) uses 112 Toffolis.
+
+\subsection{GF(32) Mirror Inversion}
+\label{sec:gf32}
+
+The archived submission \texttt{rslocator\#21} (ID 3488, CC-BY-4.0, 146 \ccx, 2,036 gates) uncomputes the AND tree of $z = [N_2 = 0]$ eagerly and recomputes the reverse products. Retaining the three intermediate AND-tree wires on ancillas 64 to 66 allows a direct mirror inversion of the forward pass instead. The change removes 6 Toffolis and 132 total gates, for 140 \ccx{} gates in 1,904 op records with 37 of the 96 permitted ancillas. The circuit is unitary on all 1,048,576 inputs, including off-promise tuples, and wins the \texttt{-mx} board (incumbent \texttt{yicheng2}, ID 3519, 196 Toffolis) by 28.6\%.
+
+\section{AES Oracles}
+\label{sec:aes}
+
+The unified generator \path{aes/build_aes_all_opt.py} emits all six AES candidates and reproduces the earlier AES-128-only generator \path{aes/build_aes128_opt.py} byte for byte. It is a clean-room construction relative to QArena's archived baselines \path{a_1799.json} to \path{a_1804.json}. Everything nonlinear in AES is the S-box, so every Toffoli lives in a declared block, and the rest of the circuit is a \texttt{CNOT} network.
+
+\subsection{S-Box Provenance}
+\label{sec:provenance}
+
+The generator embeds affine AND/XOR straight-line masks derived from two AES S-box circuits published by the NIST Circuit Complexity Project \citep{nistcircuits}: \path{aes-sbox-a28-ad4-g153-gd15-xx125-29.circ.txt} (28 AND gates, AND-depth 4, credited to Milad Nasr) and \path{aes-sbox-a29-ad5-g184-gd16-xx155-26.circ.txt} (29 AND gates, AND-depth 5, credited to \texttt{umizame}). A third circuit, \path{aes-sbox-a32-ad7-g103-gd32-xx71-10.circ.txt} (32 AND gates), is retained only as an unused reference table in the earlier generator. These circuits descend from the logic-minimization line of \citet{boyar2010, boyar2012}.
+
+The upstream text files are not redistributed, and the upstream repository carries no standalone license file. Work of the United States government is in the public domain under 17 U.S.C.\ 105, and the external contributors are credited in the repository \path{NOTICE}, in this paper and in every QArena upload note.
+
+\subsection{Conjugated Leaf Products}
+\label{sec:leaf}
+
+In all six archived baselines, the clean S-box block uses 46 Toffolis with 16 ancillas, and the wide garbage block uses 32 Toffolis with 96 ancillas. We partition the leaf AND gates of the 28-AND and 29-AND programs into linearly independent output directions and conjugate the target byte $y$ by an invertible linear layer. Each leaf \ccx{} then writes directly into $y$ without uncomputation, and the clean S-box cost drops from 46 to 43 Toffolis. Table~\ref{tab:blocks} lists the resulting blocks as declared in the candidate files.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}L{3.6cm}rrlL{2.0cm}L{4.6cm}@{}}
+\toprule
+Block & Ancillas & Garbage & \ccx{} & Source program & Used in \\
+\midrule
+Baseline clean (\texttt{S}, \texttt{Si}) & 16 & 0 & 46 & QArena generator & all six archived baselines \\
+Baseline garbage & 96 & 32 & 32 & QArena generator & archived wide baselines \\
+\midrule
+Parallel garbage & 84 & 28 & 28 & 28-AND (Nasr) & wide schedules \\
+Parallel clean, depth 8 & 71 & 0 & 43 & 28-AND (Nasr) & wide schedules; early in-place rounds of the narrow schedules (\texttt{S} and \texttt{Si}) \\
+Compact clean & 9 & 0 & 43 & 29-AND (\texttt{umizame}) & narrow schedules (\texttt{S} and \texttt{Si}) \\
+Compact streaming & 9 & 7 & & 29-AND (\texttt{umizame}) & all three narrow schedules \\
+Compact streaming & 9 & 9 and 6 & & 29-AND (\texttt{umizame}) & narrow AES-192 and AES-256 \\
+\bottomrule
+\end{tabular}
+\caption{S-box blocks of the archived baselines and of this work. Garbage is the number of leading ancillas that a block may leave as functions of its input byte; a later \texttt{UNCALL} with the same input clears them at no Toffoli cost. The streaming blocks skip 0, 4 or 5 reverse steps of the compact block and retain 6 to 9 garbage wires; their Toffoli counts are printed by \texttt{paper/make\_figures.py} and are not ranked separately. The inverse blocks \texttt{Si} wrap the forward block in the AES affine layer and have the same Toffoli count.}
+\label{tab:blocks}
+\end{table}
+
+\subsection{Wide Schedules}
+\label{sec:wide}
+
+The wide family keeps the $N_k$-word key ring in place and overlaps the final-round key-expansion S-boxes with the penultimate state round, using an isolated 4-byte key copy and a word-prefix conjugation on $Y$. For AES-256 ($N_k = 8$) it also expands the alternate half of the key ring concurrently with the preceding state layer. Table~\ref{tab:aes} and Figure~\ref{fig:aes} give the result: Toffoli counts fall by 12.1\% to 12.2\%, Toffoli depth by 49.1\% to 52.3\%, and total qubits by 548 to 852. The wide circuits have 10,940 \ccx{} at depth 82 with 8,028 qubits (AES-128), 12,284 \ccx{} at depth 96 with 9,020 qubits (AES-192), and 15,196 \ccx{} at depth 112 with 10,796 qubits (AES-256).
+
+\subsection{Narrow Schedules}
+\label{sec:narrow}
+
+The narrow family uses exactly the 512-ancilla cap, so the qubit count equals the baseline on every board. Early rounds run in place with the parallel clean and inverse blocks. At round $N_r - 5$ the schedule retains 10 bytes (AES-128) or 7 bytes (AES-192 and AES-256) across three out-of-place rounds. Rounds $N_r - 1$ and $N_r$ are streamed one 32-bit column at a time with the mixed-garbage streaming blocks, which hold 31 retained garbage wires plus 9 reusable scratch wires for AES-192 and AES-256. The result is 22,280 \ccx{} at depth 3,220 (AES-128), 27,058 \ccx{} at depth 2,440 (AES-192) and 34,282 \ccx{} at depth 2,828 (AES-256), which is 12.9\% to 15.9\% fewer Toffolis and 12.3\% to 47.7\% less depth at zero extra qubits.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Archived baseline} & \multicolumn{4}{c}{This work} & \multicolumn{3}{c}{Change} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(l){10-12}
+Board & \ccx{} & Depth & Qubits & Gates & \ccx{} & Depth & Qubits & Gates & \ccx{} & Depth & Qubits \\
+\midrule
+\texttt{aes128-exact-wide-v1} & 12,440 & 172 & 8,576 & 371,136 & 10,940 & 82 & 8,028 & 337,812 & $-12.1\%$ & $-52.3\%$ & $-548$ \\
+\texttt{aes128-exact-narrow-v1} & 26,496 & 3,673 & 896 & 749,648 & 22,280 & 3,220 & 896 & 686,000 & $-15.9\%$ & $-12.3\%$ & $0$ \\
+\texttt{aes192-exact-wide-v1} & 13,976 & 196 & 9,664 & 420,010 & 12,284 & 96 & 9,020 & 383,175 & $-12.1\%$ & $-51.0\%$ & $-644$ \\
+\texttt{aes192-exact-narrow-v1} & 31,648 & 4,240 & 960 & 898,368 & 27,058 & 2,440 & 960 & 783,223 & $-14.5\%$ & $-42.5\%$ & $0$ \\
+\texttt{aes256-exact-wide-v1} & 17,304 & 220 & 11,648 & 517,624 & 15,196 & 112 & 10,796 & 472,845 & $-12.2\%$ & $-49.1\%$ & $-852$ \\
+\texttt{aes256-exact-narrow-v1} & 39,376 & 5,408 & 1,024 & 1,115,086 & 34,282 & 2,828 & 1,024 & 966,757 & $-12.9\%$ & $-47.7\%$ & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{The six AES boards against the archived rank-1 baselines (\texttt{a\_1800}, \texttt{a\_1799}, \texttt{a\_1802}, \texttt{a\_1801}, \texttt{a\_1804}, \texttt{a\_1803}; snapshots of 2026-11-27 07:50 ET for AES-128 and 10:29 ET for AES-192 and AES-256). Depth is the QArena Toffoli depth and Gates the fully expanded gate count, which is shown but not ranked. The absolute Toffoli reductions are 1,500, 4,216, 1,692, 4,590, 2,108 and 5,094.}
+\label{tab:aes}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_aes_depth_qubits.pdf}
+\caption{Second and third ranking keys of the six AES boards. (a) Toffoli depth on a logarithmic axis; the wide schedules halve the depth by overlapping key expansion with the state rounds, and the narrow schedules gain 12.3\% to 47.7\% through column streaming. (b) Total qubits $k + 256 + A$; the wide circuits save 548, 644 and 852 qubits, and the narrow circuits sit exactly at the 512-ancilla cap, as the baselines do. Both panels are recomputed from the candidate and baseline files by \texttt{paper/make\_figures.py} using the QArena depth rule.}
+\label{fig:aes}
+\end{figure}
+
+\section{Verified Results}
+\label{sec:results}
+
+Table~\ref{tab:summary} collects the 18 boards. Every row rests on the same evidence: two independently authored deterministic verifiers accept the candidate, both verifiers accept the archived incumbent with its published count, and both reject every tamper of Section~\ref{sec:tampers}. Internal multi-model code and specification reviews were conducted during development, but they are not peer review, and no claim in this paper rests on them.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrllL{3.1cm}@{}}
+\toprule
+Suite & Instance & Inc.\ \ccx{} & Ours & Change & Depth or ops & Qubits or anc. & Upstream attribution \\
+\midrule
+\texttt{intsqrt} & \texttt{isqrt-n20-a80} & 198 (ref.\ 608) & \textbf{110} & $-44.4\%$ & 816 ops & 55 anc. & independent \\
+\texttt{intsqrt} & \texttt{isqrt-n16-a64} & 126 (ref.\ 424) & \textbf{72} & $-42.9\%$ & 528 ops & 36 anc. & independent \\
+\texttt{intsqrt} & \texttt{isqrt-n20-a80-mx} & 154 (ref.\ 608) & \textbf{110} & $-28.6\%$ & 816 ops & 55 anc. & independent (unitary) \\
+\texttt{intsqrt} & \texttt{isqrt-n16-a64-mx} & 99 (ref.\ 424) & \textbf{72} & $-27.3\%$ & 528 ops & 36 anc. & independent (unitary) \\
+\texttt{intsqrt} & \texttt{isqrt-n16-a16} & 126 & \textbf{100} & $-20.6\%$ & 680 ops & 16 anc. & independent \\
+\texttt{intsqrt} & \texttt{isqrt-n20-a20} & 198 & \textbf{164} & $-17.2\%$ & 1,168 ops & 20 anc. & independent \\
+\texttt{intsqrt} & \texttt{isqrt-n16-a16-mx} & 99 & \textbf{86} & $-13.1\%$ & 619 ops & 16 anc. & independent (14 \texttt{MX} triples) \\
+\texttt{intsqrt} & \texttt{isqrt-n20-a20-mx} & 154 & \textbf{137} & $-11.0\%$ & 1,038 ops & 20 anc. & independent (27 \texttt{MX} triples) \\
+\midrule
+\texttt{rslocator} & \texttt{rs-q16-t2-a64} & 104 & \textbf{88} & $-15.4\%$ & 698 ops & 39 anc. & \texttt{Builds-On: rslocator\#19} \\
+\texttt{rslocator} & \texttt{rs-q16-t2-a64-mx} & 112 & \textbf{88} & $-21.4\%$ & 698 ops & 39 anc. & \texttt{Builds-On: rslocator\#19} \\
+\texttt{rslocator} & \texttt{rs-q32-t2-a96} & 146 & \textbf{140} & $-4.1\%$ & 1,904 ops & 37 anc. & \texttt{Builds-On: rslocator\#21} \\
+\texttt{rslocator} & \texttt{rs-q32-t2-a96-mx} & 196 & \textbf{140} & $-28.6\%$ & 1,904 ops & 37 anc. & \texttt{Builds-On: rslocator\#21} \\
+\midrule
+\texttt{aes} & \texttt{aes128-exact-wide-v1} & 12,440 & \textbf{10,940} & $-12.1\%$ & depth 82 & 8,028 q. & NIST Circuits (Nasr) \\
+\texttt{aes} & \texttt{aes128-exact-narrow-v1} & 26,496 & \textbf{22,280} & $-15.9\%$ & depth 3,220 & 896 q. & NIST Circuits (Nasr, \texttt{umizame}) \\
+\texttt{aes} & \texttt{aes192-exact-wide-v1} & 13,976 & \textbf{12,284} & $-12.1\%$ & depth 96 & 9,020 q. & NIST Circuits (Nasr) \\
+\texttt{aes} & \texttt{aes192-exact-narrow-v1} & 31,648 & \textbf{27,058} & $-14.5\%$ & depth 2,440 & 960 q. & NIST Circuits (Nasr, \texttt{umizame}) \\
+\texttt{aes} & \texttt{aes256-exact-wide-v1} & 17,304 & \textbf{15,196} & $-12.2\%$ & depth 112 & 10,796 q. & NIST Circuits (Nasr) \\
+\texttt{aes} & \texttt{aes256-exact-narrow-v1} & 39,376 & \textbf{34,282} & $-12.9\%$ & depth 2,828 & 1,024 q. & NIST Circuits (Nasr, \texttt{umizame}) \\
+\bottomrule
+\end{tabular}
+\caption{Offline dual-verified comparison across all 18 boards against the dated snapshots (2026-11-27 04:39 ET arithmetic; 07:50 ET AES-128; 10:29 ET AES-192 and AES-256). ``ref.'' is the literature-reference submission of Section~\ref{sec:keepcarry}. All 18 candidates pass both verifiers and the adversarial audit offline; official acceptance and live rank are platform receipts (Section~\ref{sec:receipts}).}
+\label{tab:summary}
+\end{table}
+
+\subsection{Dual Verification}
+\label{sec:dual}
+
+For the arithmetic suites, the primary bit-parallel verifier $V_1$ (\path{arithmetic/verifier_v1.py}) and the independently authored blind specification-only verifier $V_2$ (\path{arithmetic/verifier_v2.py}) agree on all 12 of 12 candidates and all 12 of 12 archived incumbents, including the Toffoli count, gate count, ancilla count and measurement count of each file. The driver \path{arithmetic/verify_all.py} pins both verifiers by SHA-256 before it runs them.
+
+For AES, $V_1$ (\path{aes/verifier_aes_v1.py}) and blind $V_2$ (\path{aes/verifier_aes_v2.py}) agree on all 6 of 6 candidates and all 6 of 6 archived baselines. Each verifier runs every S-box block exhaustively on all 65,536 $(x,y)$ pairs, replays the full circuit symbolically against FIPS~197 \citep{fips197}, and independently computes the exact Toffoli depths 82, 3,220, 96, 2,440, 112 and 2,828. The driver \path{aes/verify_aes_all.py} also matches every baseline against its snapshot file, simulates every candidate gate by gate on 64 test vectors (FIPS~197 Appendices~B, C.1, C.2 and C.3, zero and all-ones inputs, and random keys, plaintexts and nonzero initial targets), for 38,345,744 gate updates in total, and regenerates all six candidate files byte for byte from the generator.
+
+\subsection{Adversarial Tampers}
+\label{sec:tampers}
+
+The arithmetic driver, run with \texttt{--mx-tampers}, applies 13 mutations to each of the two tight \texttt{-mx} candidates: deleting a phase record, measuring a live or input wire, acting on a dead wire with \texttt{CX} or \ccx{} as target or control, inserting \texttt{PZ} records with nonexistent, descending or duplicate bit lists, and dropping a \texttt{PZ} repair. Both verifiers reject all 26 of 26 tampers.
+
+The AES driver applies 24 tampers across the three key sizes: flipped output, key, plaintext and ancilla wires; a 513-ancilla declaration; an S-box output bit flip; a dirty block ancilla; garbage that depends on $y$; a missing \texttt{UNCALL}; a top-level \ccx; a \texttt{CALL} on a dirty ancilla; an \texttt{UNCALL} with a changed input; a repeated-wire \texttt{CX}; a target-to-target \texttt{CX} inside a block; an ancilla mapped onto a key wire; Boolean and float wire indices; an unknown JSON key; and a duplicate JSON key. Both verifiers reject all 24 of 24. In total, 50 of 50 tampers are rejected by both verifiers, and no tamper is rejected by only one of them.
+
+\subsection{Platform Receipts}
+\label{sec:receipts}
+
+On 2026-11-27 all 18 candidates passed QArena's official server verifiers offline, and 9 of 18 were accepted live at rank~1 under the account \texttt{christopherhamilton\_r}, as summarized in Table~\ref{tab:receipts}. The remaining 9 were deferred by the platform limit of three submissions per problem per UTC day. These receipts describe the platform state on that date; the live leaderboard was not re-queried for this version, and Table~\ref{tab:summary} rests on the offline evidence alone.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lllL{6.8cm}@{}}
+\toprule
+Suite & Submissions & Status on 2026-11-27 & Accepted boards (3 per problem daily cap) \\
+\midrule
+\texttt{intsqrt} & \#23, \#24, \#25 & Rank 1 live (3 of 8 submitted) & \texttt{isqrt-n20-a80}, \texttt{isqrt-n16-a64}, \texttt{isqrt-n20-a80-mx} \\
+\texttt{rslocator} & \#26, \#27, \#28 & Rank 1 live (3 of 4 submitted) & \texttt{rs-q32-t2-a96}, \texttt{rs-q16-t2-a64}, \texttt{rs-q32-t2-a96-mx} \\
+\texttt{aes} & \#14, \#15, \#16 & Rank 1 live (3 of 6 submitted) & \texttt{aes128-exact-wide-v1}, \texttt{aes128-exact-narrow-v1}, \texttt{aes192-exact-wide-v1} \\
+\bottomrule
+\end{tabular}
+\caption{Live QArena rank-1 acceptance receipts recorded on 2026-11-27 under account \texttt{christopherhamilton\_r}. The other 9 boards passed offline server verification and were deferred by the three-per-problem UTC day cap.}
+\label{tab:receipts}
+\end{table}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Quantum AES resource estimates.} \citet{grassl2016} gave the first complete Toffoli-level estimates for AES key search with Grover's algorithm \citep{grover1996}. \citet{langenberg2020} reduced the qubit and gate counts, \citet{zou2020} lowered the qubit count further with in-place S-box designs, \citet{jaques2020} introduced measurement-based uncomputation and depth-width accounting, \citet{huang2022} reduced $T$-depth, and \citet{liao2025} optimized the depth-width product with composite-field S-boxes. These works use different oracle interfaces, and their numbers are not comparable to QArena's exact \texttt{aes-xor-v1} map (Section~\ref{sec:scope}).
+
+\paragraph{S-box circuits.} Small AND-count circuits for the AES S-box descend from the combinational logic minimization of \citet{boyar2010, boyar2012}. The NIST Circuit Complexity Project \citep{nistcircuits} archives the current records, including the 28-AND and 29-AND programs used here. Our contribution is not a new S-box circuit but a way to place its leaf AND gates directly into the target byte.
+
+\paragraph{Reversible arithmetic.} The non-restoring square root circuits of \citet{munozcoreas2018} are the published reference for the \texttt{intsqrt} boards. The in-place ripple-carry ladder of \citet{cuccaro2004} and the measurement-based AND uncomputation of \citet{gidney2018} supply the final-step ladder and the \texttt{-mx} carry repair of Section~\ref{sec:tight}. Mirror uncomputation follows \citet{bennett1973}, and the Toffoli gate itself is due to \citet{toffoli1980}.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+Three ideas carry the results. First, exact bounds on intermediate values remove redundant bits: the remainder bound of Section~\ref{sec:keepcarry} and the degeneracy fold of Section~\ref{sec:gf16} each replace a controlled construction by an algebraic identity. Second, uncomputation should be mirrored rather than recomputed whenever the ancilla budget allows it, as in the kept AND-tree wires of Section~\ref{sec:gf32}. Third, when a verifier admits only declared nonlinear blocks, the useful freedom lies in the linear layers around them: conjugating the target byte lets leaf products land in place, and overlapping key expansion with state rounds halves the Toffoli depth.
+
+The evidence has sharp limits. Every count is an upper bound for one exact interface, and nothing here bounds the cost of AES under other oracle models. The incumbents are dated snapshots, and the platform may hold better circuits today. The verifiers were written by two different authors against the same public specification, so a shared misreading of that specification would escape both; the 64 gate-by-gate simulations against an independent FIPS~197 implementation and the tamper suites reduce, but do not remove, that risk.
+
+Two directions follow. The streaming blocks of the narrow schedules trade Toffolis for retained garbage, and a systematic search over cleanup depths may find a better point for each key size. For the arithmetic boards, the $h(h+1)$ wide count and the tight-ancilla pebbling schedules are not known to be optimal, and a SAT-based lower bound for small $n$ would settle the first open gap.
+
+\section{Reproduction}
+\label{sec:repro}
+
+The repository at \url{https://github.com/hamiltoneyeinc/qarena-circuit-certs} needs only Python 3.10 or later with the standard library for every verification step; the figure script additionally needs \texttt{matplotlib} with the Liberation Sans and DejaVu Sans fonts. Run the commands from the repository root.
+
+{\small
+\begin{verbatim}
+# 1. Integrity of every file (about one second)
+sha256sum -c SHA256SUMS
+python3 arithmetic/check_hashes.py
+
+# 2. AES: 6 candidates + 6 baselines under V1 and blind V2, 6 snapshot checks,
+#    64 FIPS-197 and random vectors, 24 tampers, byte-for-byte regeneration (about 8 s)
+python3 aes/verify_aes_all.py
+
+# 3. Arithmetic: 12 boards + 12 incumbents under V1 and blind V2,
+#    26 MX/RZ/PZ tampers (about 8 minutes on one core)
+python3 arithmetic/verify_all.py --mx-tampers
+
+# 4. Figures and manuscript (deterministic PDF timestamp)
+python3 paper/make_figures.py
+cd paper && export SOURCE_DATE_EPOCH=1797465600 && \
+  pdflatex main && bibtex main && pdflatex main && pdflatex main
+\end{verbatim}
+}
+
+Step 2 prints \texttt{ALL\_AES\_CHECKS\_PASSED} and step 3 prints \texttt{VERIFY\_ALL: PASS} on success. The generators \path{arithmetic/pilot1_chunk1.py}, \path{arithmetic/pilot1_chunk2.py} and \path{aes/build_aes_all_opt.py} emit every candidate file deterministically; step 2 already replays the AES regeneration and compares digests. The figure script recomputes every Toffoli count, Toffoli depth, gate count, qubit count, delta and percentage from the circuit files and snapshots against Python constants matching the manuscript tables (it does not parse the LaTeX source), and stops before drawing if any value differs.
+
+\section{Version History}
+\label{sec:history}
+
+Table~\ref{tab:history} records the released versions. No circuit file, verifier, generator, snapshot or arithmetic manifest digest changed between them; v1.1.0 updates the manuscript, its figures, its bibliography, release metadata and root \path{SHA256SUMS} only.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}L{2.3cm}L{12.0cm}@{}}
+\toprule
+Version & Changes and disclosures \\
+\midrule
+v1.0.1 (2026-11-27) & First released version of record, \doi{10.5281/zenodo.24598971} \citep{hamilton2026v101}; concept DOI \doi{10.5281/zenodo.24595562}. Manuscript frozen with the 18-board results and the dated snapshots. \\
+\addlinespace
+v1.1.0 (2026-12-17) & Editorial restructure to the Rule~18 paper standard: prose abstract, short headings, booktabs tables, two vector figures generated from the circuit files, author-year bibliography with DOIs and URLs, reproduction block and this history. \doi{10.5281/zenodo.25334770}. Every number of v1.0.1 was re-derived from the repository: the Toffoli, op, measurement and ancilla counts of all 8 arithmetic candidate files, the Toffoli counts of all 12 archived incumbents against the 12 snapshot files and their manifest, the 6 AES baseline receipts, the 6 AES candidate qubit counts from the declared workspaces, all 30 percentages, the two reference ratios, and the 38,345,744 gate updates. The AES candidate Toffoli counts, depths and gate counts are recomputed by the figure script at build time. No mismatch was found against the v1.0.1 results. Six forensic findings are disclosed. (1) The v1.0.1 text stated the wide AES workspace cap as $A \le 16{,}000$; the specification caps the total at 16,384 qubits, so $A \le 16{,}000$ holds for AES-128 only (15,936 and 15,872 for AES-192 and AES-256). Table~\ref{tab:suites} now states the total cap. (2) The v1.0.1 text called the 608- and 424-Toffoli rows a published-method reference; the snapshots show them as QArena submissions by the user \texttt{lit-munoz-coreas-thapliyal} (608 Toffolis, 2,482 gates, 26 ancillas at $n=20$), now attributed as such in Section~\ref{sec:keepcarry}. (3) The AES-128 wide snapshot \path{aes/lb_wide.json} holds a third row (ID 2148, submission \#7, \texttt{qarena\_auto\_research}, 2026-11-22) with the same score as the baseline; ID 1800 remains rank 1 by the lower submission number. (4) The snapshot files record submission creation times (2026-11-17, 2026-11-18 and 2026-11-22), not the capture times quoted in the documentation; the capture times are therefore stated as documented, not verified from the files. (5) Prior \path{CITATION.cff} and \path{.zenodo.json} carried version 1.0.1 and the concept DOI, and the README badge labeled the concept DOI as the Zenodo DOI; all three are updated for v1.1.0. (6) \path{LICENSE-DATA} uses template wording that lists barcode libraries and SAT proof certificates, which this repository does not contain; the license terms are unaffected. The live receipts of Section~\ref{sec:receipts} are dated 2026-11-27 and were not re-queried. \\
+\bottomrule
+\end{tabular}
+\caption{Version history. The concept DOI 10.5281/zenodo.24595562 resolves to the latest version. Finding (5) was updated in the v1.1.0 release metadata; Finding (6) records template wording in the preserved \texttt{LICENSE-DATA} file.}
+\label{tab:history}
+\end{table}
+
+\section*{Availability}
+
+The circuits, generators, verifiers, snapshots and manuscript are at \url{https://github.com/hamiltoneyeinc/qarena-circuit-certs}. Version~1.1.0 is assigned Zenodo DOI \doi{10.5281/zenodo.25334770}, version~1.0.1 is at \doi{10.5281/zenodo.24598971}, and \doi{10.5281/zenodo.24595562} always resolves to the latest version.
+
+Three licenses apply, as stated in the repository. The original Python generators, verifiers and test harnesses are under the MIT License (\path{LICENSE}). The original candidate circuit files in \path{arithmetic/candidates/} and \path{aes/candidates/} and this manuscript are under the Creative Commons Attribution 4.0 International License (\path{LICENSE-DATA}). The redistributed archived QArena incumbents keep their original terms: the \texttt{qarena-baseline} files \path{a_1876}, \path{a_1877}, \path{a_1880}, \path{a_1881} and the six AES baselines \path{a_1799} to \path{a_1804} are under the Apache License~2.0 (\path{LICENSE-APACHE-2.0}), and the \texttt{qarena\_auto\_research} and \texttt{yicheng2} files are under CC-BY-4.0. The pairs (\path{a_1876}, \path{a_1878}), (\path{a_1877}, \path{a_1879}), (\path{a_1880}, \path{a_1882}) and (\path{a_1881}, \path{a_1883}) are byte-identical circuits archived under separate submission records with different license declarations; both attributions are preserved verbatim in \path{NOTICE}. The leaderboard snapshots and the frozen specification text are archived solely as factual references from \url{https://qarena.ai}, accessed 2026-11-27.
+
+\section*{Acknowledgments}
+
+We thank Yicheng Guang and the QArena platform for exact public circuit specifications and verifiers, the NIST Circuit Complexity Project and the circuit authors Milad Nasr and \texttt{umizame} for the published AES S-box straight-line programs, and the authors of QArena submissions \texttt{rslocator\#19} and \texttt{rslocator\#21}. All circuits and verifiers were engineered in a verifier-gated multi-model workflow in which every candidate and every claim is accepted strictly upon deterministic independent verification. The author selected all objectives and stop gates and takes responsibility for every claim. None of this work is peer reviewed.
+
+{\small
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

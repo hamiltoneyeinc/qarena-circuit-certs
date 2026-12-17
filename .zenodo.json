@@ -1,18 +1,21 @@
 {
-  "title": "Verified Toffoli-Count Reductions for Reversible Arithmetic and Coherent AES-128/192/256 Oracles (qarena-circuit-certs)",
+  "title": "Verified Toffoli-Count Reductions for Reversible Arithmetic and the Coherent AES-128/192/256 Oracle Family on QArena",
   "upload_type": "software",
-  "version": "1.0.1",
-  "description": "Dual-verified reversible quantum circuit constructions and zero-dependency deterministic verifiers reducing Toffoli counts across all 18 exact QArena fault-tolerant instances (8 intsqrt, 4 rslocator t=2, 6 coherent AES-128/192/256 wide & narrow oracles), with positive incumbent replays, adversarial tamper suites, and companion manuscript. Code: MIT; original circuits and manuscript: CC-BY-4.0; archived QArena baselines preserve Apache-2.0 / CC-BY-4.0 (see NOTICE).",
+  "version": "1.1.0",
+  "publication_date": "2026-12-17",
+  "description": "QArena hosts exact, self-contained reversible-circuit benchmarks with deterministic verifiers, which removes the interface ambiguities that make published quantum arithmetic and cipher costs hard to compare. This paper reports constructive Toffoli-count reductions on all 18 instances of three QArena fault-tolerant suites: the eight integer square-root boards, the four two-error Reed-Solomon error-locator boards, and the six exact coherent AES encryption oracle boards (AES-128, AES-192 and AES-256, each in a wide and a narrow workspace). A keep-carry non-restoring recursion reaches h(h+1) Toffolis for the square root (72 at n=16, 110 at n=20), which is 11.0% to 44.4% below the archived incumbents. Folded fallback handling and mirror uncomputation give 88 and 140 Toffolis for the GF(16) and GF(32) locators. For AES, conjugated leaf-product S-boxes derived from two straight-line programs of the NIST Circuit Complexity Project, combined with round-overlap and column-streamed scheduling, reduce Toffoli counts by 12.1% to 15.9% and Toffoli depth by up to 52.3%: 10,940 (wide) and 22,280 (narrow) for AES-128, 12,284 and 27,058 for AES-192, and 15,196 and 34,282 for AES-256. Every circuit is accepted by two independently authored deterministic verifiers, replayed against the archived incumbents, simulated gate by gate on 64 FIPS 197 and random vectors, and tested against 50 adversarial tampers that both verifiers reject. The circuits are constructive upper bounds under QArena's exact interface, not optimality claims.\n\nRelease v1.1.0 notes: Upgrades paper/main.pdf to Rule 18 house style (13 pages, PDF SHA-256 9a551fc0780d0ec12623d16423cf57ceedd11ab59ab4add3b26af0c23879362f), adds two pure vector figures (paper/make_figures.py, comparing circuit files and snapshots against Python constants matching paper/main.tex), adds a verified author-year bibliography with DOIs/URLs, and discloses all six forensic checks in Table 7 while preserving all v1.0.1 circuit files, verifiers, generators, snapshots, and arithmetic/MANIFEST.sha256 byte-for-byte. Code: MIT (LICENSE); original candidate circuits and manuscript: CC-BY-4.0 (LICENSE-DATA); archived QArena baselines preserve Apache-2.0 / CC-BY-4.0 (see NOTICE).",
   "creators": [
     {
       "name": "Hamilton, Christopher",
-      "affiliation": "Independent Researcher"
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0007-5367-8615"
     }
   ],
   "license": "mit",
+  "notes": "Code: MIT (LICENSE); original candidate circuits and manuscript: CC-BY-4.0 (LICENSE-DATA); archived QArena baselines preserve Apache-2.0 / CC-BY-4.0 (see NOTICE). Concept DOI: 10.5281/zenodo.24595562.",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/hamiltoneyeinc/qarena-circuit-certs/tree/v1.0.1",
+      "identifier": "https://github.com/hamiltoneyeinc/qarena-circuit-certs/tree/v1.1.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     }
